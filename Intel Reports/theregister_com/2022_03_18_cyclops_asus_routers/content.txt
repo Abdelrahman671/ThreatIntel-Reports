@@ -49,7 +49,7 @@
                     });
                 </script>
                 <script type="module" data-cookieconsent="ignore">
-                    import { ClientAPI } from '/view-resources/baseview/public/common/ClientAPI/index.js?v=1796223354-L4';
+                    import { ClientAPI } from '/view-resources/baseview/public/common/ClientAPI/index.js?v=1796891227-L4';
                     window.labClientAPI = new ClientAPI({
                         pageData: window.labPageData,
                         debug: false
@@ -187,6 +187,19 @@ if (PROVIDER_CONFIG && !window.__labradorPaywallClientAPIInitialized) {
     const LOG_PREFIX = '[Paywall:' + PROVIDER_CONFIG.provider + ']';
 
     function checkAuthState() {
+        (window.labPrenlyAccess || Promise.resolve({ hasAccess: false })).then(function(prenly) {
+            if (prenly.hasAccess) {
+                document.querySelectorAll('.bodytext.lab-paywall-locked').forEach(function(el) {
+                    el.classList.remove('lab-paywall-locked');
+                });
+                window.labClientAPI.emit('accessGranted', { provider: PROVIDER_CONFIG.provider, paid: 2, via: 'prenly' });
+            } else {
+                checkUserStatus();
+            }
+        });
+    }
+
+    function checkUserStatus() {
         if (!window.userStatus) {
             return;
         }
@@ -231,14 +244,14 @@ if (PROVIDER_CONFIG && !window.__labradorPaywallClientAPIInitialized) {
                         <link type="image/png" rel="apple-touch-icon" sizes="180x180" href="/view-resources/dachser2/public/theregister/favicons/apple-touch-icon.png">
                     <link rel="manifest" href=/view-resources/dachser2/public/theregister/favicons/manifest.json />
                 <link href="https://fonts.googleapis.com/css?family=Merriweather:300,400,700,900" rel="stylesheet"  media="print" onload="this.media='all'" >
-                <link rel="stylesheet" href="/view-resources/view/css/grid.css?v=1796223354-L4">
-                <link rel="stylesheet" href="/view-resources/view/css/main.css?v=1796223354-L4">
-                <link rel="stylesheet" href="/view-resources/view/css/colors.css?v=1796223354-L4">
-                <link rel="stylesheet" href="/view-resources/view/css/print.css?v=1796223354-L4" media="print">
-                <link rel="stylesheet" href="/view-resources/view/css/foundation-icons/foundation-icons.css?v=1796223354-L4">
+                <link rel="stylesheet" href="/view-resources/view/css/grid.css?v=1796891227-L4">
+                <link rel="stylesheet" href="/view-resources/view/css/main.css?v=1796891227-L4">
+                <link rel="stylesheet" href="/view-resources/view/css/colors.css?v=1796891227-L4">
+                <link rel="stylesheet" href="/view-resources/view/css/print.css?v=1796891227-L4" media="print">
+                <link rel="stylesheet" href="/view-resources/view/css/foundation-icons/foundation-icons.css?v=1796891227-L4">
                 <style id="lab-scaled-placement-defaults">
                 </style>
-                <link rel="stylesheet" href="/view-resources/view/css/site/theregister.css?v=1796223354-L4">
+                <link rel="stylesheet" href="/view-resources/view/css/site/theregister.css?v=1796891227-L4">
                 <style data-key="custom_properties">
                     :root{--primary: rgba(0,0,0,1);--secondary: rgba(255,255,255,1);--tertiary: rgba(214,0,0,1);--quaternary: rgba(0,0,0,1);--bg-secondary: rgba(255,255,255,1);--bg-tertiary: rgba(239,239,239,1);--bg-quaternary: rgba(0,0,0,1);--bg-quinary: rgba(22,22,22,1);--bg-senary: rgba(255,235,235,1);--bg-septenary: rgba(214,0,0,1);--bg-octonary: rgba(248,248,248,1);--bg-nonary: rgba(208, 200, 200, 1);--bg-primary: rgba(255,0,0,1);--bg-septenary-light: rgba(230,102,102,1);--bg-septenary-dark: rgba(150,0,0,1);--bg-nonary-light: rgba(227,222,222,1);--bg-nonary-dark: rgba(146,140,140,1);}
                 </style>
@@ -278,8 +291,8 @@ if (PROVIDER_CONFIG && !window.__labradorPaywallClientAPIInitialized) {
                     }
                 }
                 </style>
-<script src="/view-resources/public/common/JWTCookie.js?v=1796223354-L4"></script>
-<script src="/view-resources/public/common/Paywall.js?v=1796223354-L4"></script>
+<script src="/view-resources/public/common/JWTCookie.js?v=1796891227-L4"></script>
+<script src="/view-resources/public/common/Paywall.js?v=1796891227-L4"></script>
                 <script>
                 window.Dac = window.Dac || {};
                 (function () {
@@ -337,7 +350,7 @@ if (PROVIDER_CONFIG && !window.__labradorPaywallClientAPIInitialized) {
                 }());
                 </script>
 
-                    <script type="module" src="/view-resources/baseview/public/common/baseview/moduleHandlers.js?v=1796223354-L4" data-cookieconsent="ignore"></script>
+                    <script type="module" src="/view-resources/baseview/public/common/baseview/moduleHandlers.js?v=1796891227-L4" data-cookieconsent="ignore"></script>
 <!-- DataLayer -->
 <script>
 
@@ -1483,7 +1496,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <form class="search-container" action="/cse" method="get" role="search">
         <label for="search-input-7" class="visuallyhidden">Search</label>
         <input type="text" id="search-input-7" name="q" placeholder="Search...">
-                <button id="bonusButton" class="bonusButton">
+                <button id="bonusButton" class="bonusButton" aria-label="Search">
                         <i class="fi-magnifying-glass" aria-hidden="true"></i>
                 </button>
     </form>
@@ -1773,8 +1786,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
         <section id="mainArticleSection" class="main article">
-            <div data-element-guid="f65c078d-3015-43ba-c43e-8668b809a018" class="placeholder placement-top">
-<div data-element-guid="a5381655-9271-4f6a-9169-d94db9b796da" class="column google-ad small-12 large-12 small-abs-12 large-abs-12"  style="">
+            <div data-element-guid="440381fc-5bdf-4773-8a53-c01cdca308c5" class="placeholder placement-top">
+<div data-element-guid="4f06caad-6089-449b-de16-d6f50cedcf4a" class="column google-ad small-12 large-12 small-abs-12 large-abs-12"  style="">
 
         <span class="ad-label">REG AD</span>
         <div class="adunit" id="labrador/thereg/article/desktop/a" style="min-height:90px;"></div>
@@ -1802,6 +1815,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 >
 
                     <section class="main article k5a-article" id="main">
+                        
+                        
 
                             <div></div>
 <script>
@@ -1863,7 +1878,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     
 
     <div class="bylines">
-        <div data-element-guid="74b2b24e-18bf-4148-cfdc-97928e86c337" class="byline column" itemscope itemtype="http://schema.org/Person">
+        <div data-element-guid="caed5313-9349-493d-bd12-386400a51217" class="byline column" itemscope itemtype="http://schema.org/Person">
     
     <div class="content">
             
@@ -1916,6 +1931,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
                         
 
+                        
                         <div data-element-guid="07dded19-fe0c-41b4-a2f9-bfb1927ba8a7" class="bodytext large-12 small-12 medium-12"
     >
     
@@ -1924,7 +1940,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p>Cyclops Blink malware has infected ASUS routers in what Trend Micro says looks like an attempt to turn these compromised devices into command-and-control servers for future attacks.</p>
 <p>ASUS says it's <a href="https://www.asus.com/content/ASUS-Product-Security-Advisory/" rel="nofollow">working on a remediation</a> for Cyclops Blink and will post software updates if necessary. The hardware maker recommends users reset their gateways to factory settings to flush away any configurations added by an intruder, change the login password, make sure remote management access from the WAN is disabled, and ensure the latest firmware is installed to be safe.</p>
 <p>Cyclops Blink has ties to Kremlin-backed Sandworm, the criminal gang behind the nasty <a href="https://www.theregister.com/2018/09/27/fancy_bear_modules/">VPNFilter malware</a> that in 2018 targeted routers and storage devices. The crew also carried out several high-profile attacks including the 2015 and 2016 cyber-assaults on Ukraine's electrical grid, NotPetya in 2017, and the French presidential campaign email leak that same year.</p>
-<div data-element-guid="13a04533-2d00-432c-8a98-520f1b9f2a85" class="column google-ad widthFull"  style="">
+<div data-element-guid="14963071-c162-451e-ab92-d2aa3a2a7a8d" class="column google-ad widthFull"  style="">
 
         <span class="ad-label">REG AD</span>
         <div class="adunit" id="labrador/thereg/article/desktop/b" ></div>
@@ -1945,7 +1961,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </script>
 </div>
 <p>A Trend Micro <a href="https://www.trendmicro.com/en_us/research/22/c/cyclops-blink-sets-sights-on-asus-routers--.html" rel="nofollow">warning</a> about the router hijackings follows a <a href="https://www.cisa.gov/uscert/ncas/current-activity/2022/02/23/new-sandworm-malware-cyclops-blink-replaces-vpnfilter" rel="nofollow">joint advisory</a> last month from the FBI, CISA, the US Department of Justice, and the UK National Cyber Security Centre about Cyclops Blink, which the agencies said looked to be Sandworm's replacement for VPNFilter. At the time, the botnet had its sights set on <a href="https://www.watchguard.com/wgrd-news/blog/important-detection-and-remediation-actions-cyclops-blink-state-sponsored-botnet" rel="nofollow">WatchGuard</a> firewall appliances.</p>
-<div data-element-guid="5e2eb193-eb85-4f96-a97b-d5c5bbde5c5b" class="column google-ad floatRight widthAuto"  style="">
+<div data-element-guid="10628627-f0b1-4119-b071-0791da0d754b" class="column google-ad floatRight widthAuto"  style="">
 
         <span class="ad-label">REG AD</span>
         <div class="adunit" id="labrador/thereg/article/desktop/c" ></div>
@@ -1967,7 +1983,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <p>"Our data also shows that although Cyclops Blink is a state-sponsored botnet, its C&amp;C servers and bots affect WatchGuard Firebox and Asus devices that do not belong to critical organizations, or those that have an evident value on economic, political, or military espionage," Trend Micro said. "Hence, we believe that it is possible that the Cyclops Blink botnet's main purpose is to build an infrastructure for further attacks on high-value targets."</p>
 <p>And while Cyclops Blink has infected routers from these two hardware providers, "we have evidence that the routers of at least one vendor other than Asus and WatchGuard are connecting to Cyclops Blink C&amp;Cs as well, but so far we have been unable to collect malware samples for this router brand," the security shop said.  </p>
-<div data-element-guid="af47e70a-b25e-4d8c-fc98-49ca909ad918" id="article_list_4168166"
+<div data-element-guid="29af4913-b0f9-401d-910c-7909aa136247" id="article_list_4168166"
     class="lab4 column articleList layout_vertical imageLayout_left small-12 large-8 small-abs-12 large-abs-8 abs_grid_8 desktop-floatLeft mobile-floatLeft"
     style="--articleList-columnsDesktop: repeat(2, 1fr); --articleList-columnsMobile: repeat(1, 1fr); --articleList-columnsDesktop-count: 2; --articleList-columnsMobile-count: 1;">
     
@@ -2045,7 +2061,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p>It's not clear exactly right now how the malware gets onto a device, though it probably involves exploiting a default admin password to gain access via an enabled remote management service. According to Trend Micro's Cyclops Blink technical analysis, once the modular malware, written in C, has been injected into the gateway and is running, it sets itself up and renames its process to "[ktest]" presumably to appear as a Linux kernel thread.</p>
 <p>Next, it waits for 37 seconds and decides on the hard-coded command-and-control (C2) server to talk to along with the rate at which it communicates with the box. Then it begins communicating with its C2 server using an OpenSSL-encrypted channel to join the Cyclops Blink botnet. Among the commands it can receive, the compromised router can be given more malware to run, allowing the botnet's controllers to do whatever they like on the hijacked gateways. ®</p>
 <!-- placeholder(#1) -->
-<div data-element-guid="a3115847-7847-4909-87cf-101b65b38464" class="front_rows small-12 large-12 small-abs-12 large-abs-12 large-6 small-12">
+<div data-element-guid="48400603-7250-48f2-dcb6-919af0335412" class="front_rows small-12 large-12 small-abs-12 large-abs-12 large-6 small-12">
     
     <div class="content fullwidthTarget" style="">
             
@@ -2076,6 +2092,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     
 </div>
 
+                        
+                        
+                        
 
 
                         
@@ -2111,8 +2130,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     
                 </article>
                 <section class="related desktop-fullWidth mobile-fullWidth fullwidthTarget">
-                <div data-element-guid="b11523ac-e688-4f14-a580-adaecf344fc7" class="page-content"><div data-element-guid="c9fadc37-4bdc-40e1-833c-18b795bdfb32" class="row small-12 large-12" style="">
-	<div data-element-guid="c6260bf1-6779-4dd3-834c-11d45fc1cd9f" class="column google-ad small-12 large-12 small-abs-12 large-abs-12 large-12 small-12"  style="">
+                <div data-element-guid="b11523ac-e688-4f14-a580-adaecf344fc7" class="page-content"><div data-element-guid="47c45066-f481-417f-8820-505780231d25" class="row small-12 large-12" style="">
+	<div data-element-guid="4a7dfe16-417e-4742-c311-ff4f5c19f4ef" class="column google-ad small-12 large-12 small-abs-12 large-abs-12 large-12 small-12"  style="">
 
         <span class="ad-label">REG AD</span>
         <div class="adunit" id="labrador/thereg/article/desktop/f" ></div>
@@ -2133,20 +2152,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </script>
 </div>
 </div>
-<div data-element-guid="557be189-b199-40fd-b8e8-22a0fbf11e2a" class="row small-12 large-12" style="">
+<div data-element-guid="268c13b9-dbea-4747-b31d-afeb384813e6" class="row small-12 large-12" style="">
 	
 <!-- placeholder(#2) -->
-<div data-element-guid="623c4d1d-17a3-4fa2-c38c-9d108779a89c" class="front_rows small-12 large-12 small-abs-12 large-abs-12 large-6 small-12 large-12 small-12">
+<div data-element-guid="53a5e19e-79c1-46c3-cfc0-e3f06c20ae5f" class="front_rows small-12 large-12 small-abs-12 large-abs-12 large-6 small-12 large-12 small-12">
     
     <div class="content fullwidthTarget" style="">
             
             <div data-element-guid="4bbed283-a2c5-4166-9180-f14b373db0ee" class="row small-12 large-12 desktop-space-outsideTop-small mobile-space-outsideTop-small desktop-space-outsideBottom-medium mobile-space-outsideBottom-medium bg-tertiary color_mobile_bg-tertiary op-bg_80 color_mobile_op-bg_80 hasContentPadding mobile-hasContentPadding" style="">
 	<div data-element-guid="c613a685-236f-4105-8a50-8126cec1f926" class="columns small-12 large-4 small-abs-12 large-abs-4"><div data-element-guid="0ab19c22-f064-4243-94db-ad9523462ffe" class="row small-12 large-12" style="">
-	<article data-element-guid="a9be01e0-5084-4618-a6e5-bc5051e67bc3" class="column small-12 large-12 small-abs-12 large-abs-4 " data-site-alias="theregister" data-section="security" data-tag="cyber-crime,security,government of the united kingdom,computer misuse act" data-instance="5248919" itemscope>
+	<article data-element-guid="a9be01e0-5084-4618-a6e5-bc5051e67bc3" class="column small-12 large-12 small-abs-12 large-abs-4 " data-site-alias="theregister" data-section="offbeat" data-tag="bork,offbeat" data-instance="5248919" itemscope>
     
     <div class="content bg-nonary-light color_mobile_bg-nonary-light op-bg_40 color_mobile_op-bg_40 border-bg-octonary mobile_border-bg-octonary border-side-bottom mobile_border-side-bottom border_width_2 border_width_mobile_2 hasContentPadding mobile-hasContentPadding hasBorder mobile-hasBorder" style="">
         
-            <a itemprop="url" class="" href="https://www.theregister.com/security/2026/12/09/uk-plans-new-powers-to-keep-suspected-hackers-on-a-tight-leash/5315534" data-k5a-url="https://www.theregister.com/a/5315534" rel="">
+            <a itemprop="url" class="" href="https://www.theregister.com/offbeat/2026/12/10/next-stop-the-famous-dutch-town-of-aptio-setup-utility/5315280" data-k5a-url="https://www.theregister.com/a/5315280" rel="">
 
 
 
@@ -2156,30 +2175,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <figure data-element-guid="0ee86205-d05f-412e-8463-ef472188c588" class="">
     <div class="img fullwidthTarget">
         <picture>
-            <source srcset="https://image.theregister.com/5265729.jpg?imageId=5265729&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=webp" 
+            <source srcset="https://image.theregister.com/5315296.jpg?imageId=5315296&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=webp" 
                 width="353"
                 height="159"
                 media="(min-width: 768px)"
                 type="image/webp">    
-            <source srcset="https://image.theregister.com/5265729.jpg?imageId=5265729&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=jpg" 
+            <source srcset="https://image.theregister.com/5315296.jpg?imageId=5315296&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=jpg" 
                 width="353"
                 height="159"
                 media="(min-width: 768px)"
                 type="image/jpeg">    
-            <source srcset="https://image.theregister.com/5265729.jpg?imageId=5265729&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=webp" 
+            <source srcset="https://image.theregister.com/5315296.jpg?imageId=5315296&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=webp" 
                 width="480"
                 height="216"
                 media="(max-width: 767px)"
                 type="image/webp">    
-            <source srcset="https://image.theregister.com/5265729.jpg?imageId=5265729&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg" 
+            <source srcset="https://image.theregister.com/5315296.jpg?imageId=5315296&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg" 
                 width="480"
                 height="216"
                 media="(max-width: 767px)"
                 type="image/jpeg">    
-            <img src="https://image.theregister.com/5265729.jpg?imageId=5265729&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg"
+            <img src="https://image.theregister.com/5315296.jpg?imageId=5315296&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg"
                 width="480"
                 height="216"
-                alt="Close-up of a hand typing on a laptop keyboard in a dark room" 
+                alt="RRReis bus inside a covered station, with a blue BIOS firmware screen on its front display."
+                
                 loading="lazy"
                 style=""    
                 >
@@ -2198,6 +2218,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 
 
             <div class="floatingText">
+                    <div 
+style=""
+class="kicker floating bg-primary color_mobile_bg-primary secondary color_mobile_secondary hasTextPadding mobile-hasTextPadding hasTextColor hasTextColorMobile">
+BORK!BORK!BORK!
+</div>
 
                 <div class="labels">
                 </div>
@@ -2212,13 +2237,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <h2 itemprop="headline" 
     class="headline t19"
     style=""
-    >UK plans new powers to keep suspected hackers on a tight leash
+    >Next stop – the famous Dutch town of Aptio Setup Utility
 </h2>
                 <p itemprop="description" 
     class="subtitle t14"
     style=""
     >
-    Computer Misuse Act overhaul also promises a statutory defense for legitimate security research
+    The sign on the bus goes bork, bork, bork
 </p>
 
 
@@ -2230,14 +2255,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         </a>
 
-        <time itemprop="datePublished" datetime="2026-12-09T13:01:23+01:00"></time>
+        <time itemprop="datePublished" datetime="2026-12-10T13:35:00+01:00"></time>
     </div>
 </article>
-<article data-element-guid="d5752714-6923-482a-acff-6c7be1ba49a1" class="column small-12 large-12 small-abs-12 large-abs-4 " data-site-alias="theregister" data-section="offbeat" data-tag="royal navy,drone,offbeat" data-instance="5248921" itemscope>
+<article data-element-guid="d5752714-6923-482a-acff-6c7be1ba49a1" class="column small-12 large-12 small-abs-12 large-abs-4 " data-site-alias="theregister" data-section="off-prem" data-tag="datacenter,government of the united kingdom,off-prem" data-instance="5248921" itemscope>
     
     <div class="content bg-nonary-light color_mobile_bg-nonary-light op-bg_60 color_mobile_op-bg_60 border-bg-octonary mobile_border-bg-octonary border-side-bottom mobile_border-side-bottom border_width_2 border_width_mobile_2 hasContentPadding mobile-hasContentPadding hasBorder mobile-hasBorder" style="">
         
-            <a itemprop="url" class="" href="https://www.theregister.com/offbeat/2026/12/09/talon-gets-its-claws-into-royal-navys-carrier-drone-trials/5315224" data-k5a-url="https://www.theregister.com/a/5315224" rel="">
+            <a itemprop="url" class="" href="https://www.theregister.com/off-prem/2026/12/10/mps-press-datacenter-lobby-on-water-sovereignty-and-local-community-say/5315553" data-k5a-url="https://www.theregister.com/a/5315553" rel="">
 
 
 
@@ -2259,13 +2284,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <h2 itemprop="headline" 
     class="headline t19"
     style=""
-    >Talon gets its claws into Royal Navy's carrier drone trials
+    >MPs press datacenter lobby on water, sovereignty, and local community say
 </h2>
                 <p itemprop="description" 
     class="subtitle t14"
     style=""
     >
-    Jet-powered aircraft will launch from a flight deck in late 2027, but head ashore to land
+    Industry backs national planning route but says high power costs rule out US-scale AI campuses in Britain
 </p>
 
 
@@ -2277,7 +2302,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         </a>
 
-        <time itemprop="datePublished" datetime="2026-12-09T10:30:00+01:00"></time>
+        <time itemprop="datePublished" datetime="2026-12-10T11:34:00+01:00"></time>
     </div>
 </article>
 <article data-element-guid="bb22098e-9b3c-4782-b74c-7711294fcf2a" class="column small-12 large-12 small-abs-12 large-abs-4 " data-site-alias="theregister" data-section="paas and iaas" data-tag="paas and iaas" data-instance="5248923" itemscope>
@@ -2329,11 +2354,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </article>
 </div>
 </div><div data-element-guid="f6ddbf86-659e-49fc-a8b1-49335cdab812" class="columns small-12 large-4 small-abs-12 large-abs-4"><div data-element-guid="0bc148e8-a10f-48d0-a80c-9cb123d20afe" class="row small-12 large-12" style="">
-	<article data-element-guid="757c9104-16dd-484d-b68d-5426da1adfef" class="column small-12 large-12 small-abs-12 large-abs-4 " data-site-alias="theregister" data-section="security" data-tag="networks,linux,security,router,open source,wi-fi" data-instance="5248925" itemscope>
+	<article data-element-guid="757c9104-16dd-484d-b68d-5426da1adfef" class="column small-12 large-12 small-abs-12 large-abs-4 " data-site-alias="theregister" data-section="security" data-tag="authentication,multifactor authentication,security,pwned,2fa" data-instance="5248925" itemscope>
     
     <div class="content bg-nonary-light color_mobile_bg-nonary-light op-bg_60 color_mobile_op-bg_60 border-bg-octonary mobile_border-bg-octonary border-side-bottom mobile_border-side-bottom border_width_2 border_width_mobile_2 hasContentPadding mobile-hasContentPadding hasBorder mobile-hasBorder" style="">
         
-            <a itemprop="url" class="" href="https://www.theregister.com/security/2026/12/09/openwrt-shrinks-security-support-window-citing-its-small-and-part-time-team/5315472" data-k5a-url="https://www.theregister.com/a/5315472" rel="">
+            <a itemprop="url" class="" href="https://www.theregister.com/security/2026/12/10/e-tailer-tied-2fa-to-an-employees-phone-then-lost-access-to-accounts-after-they-quit/5315752" data-k5a-url="https://www.theregister.com/a/5315752" rel="">
 
 
 
@@ -2352,16 +2377,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
         
+                <div 
+style=""
+class="kicker below t14">
+ PWNED 
+</div>
                 <h2 itemprop="headline" 
     class="headline t19"
     style=""
-    >OpenWrt shrinks security support window, citing its small and part-time team
+    >E-tailer tied 2FA to an employee’s phone - then lost access to accounts after they quit
 </h2>
                 <p itemprop="description" 
     class="subtitle t14"
     style=""
     >
-    This is not great news, given the open-source router OS is widely used by commercial vendors
+    Make sure you don’t have your business accounts ping an individual employee
 </p>
 
 
@@ -2373,7 +2403,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         </a>
 
-        <time itemprop="datePublished" datetime="2026-12-09T07:17:35+01:00"></time>
+        <time itemprop="datePublished" datetime="2026-12-10T11:01:00+01:00"></time>
     </div>
 </article>
 <article data-element-guid="9e6258d2-802b-484c-8eee-51bc92196816" class="column small-12 large-12 small-abs-12 large-abs-4 " data-site-alias="theregister" data-section="networks" data-tag="systems approach,networks,columnists" data-instance="5248927" itemscope>
@@ -2413,7 +2443,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <img src="https://image.theregister.com/5313919.jpg?imageId=5313919&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg"
                 width="480"
                 height="216"
-                alt="" 
+                alt=""
+                
                 loading="lazy"
                 style=""    
                 >
@@ -2472,11 +2503,11 @@ systems approach
         <time itemprop="datePublished" datetime="2026-12-02T06:52:37+01:00"></time>
     </div>
 </article>
-<article data-element-guid="b8d1c518-25f5-4e1e-b9b0-92bec0bde645" class="column small-12 large-12 small-abs-12 large-abs-4 " data-site-alias="theregister" data-section="off-prem" data-tag="cooling,datacenter,off-prem,samsung,ntt" data-instance="5248929" itemscope>
+<article data-element-guid="b8d1c518-25f5-4e1e-b9b0-92bec0bde645" class="column small-12 large-12 small-abs-12 large-abs-4 " data-site-alias="theregister" data-section="public sector" data-tag="public sector,government of the united kingdom,software,microsoft" data-instance="5248929" itemscope>
     
     <div class="content bg-nonary-light color_mobile_bg-nonary-light op-bg_60 color_mobile_op-bg_60 border-bg-octonary mobile_border-bg-octonary border-side-bottom mobile_border-side-bottom border_width_2 border_width_mobile_2 hasContentPadding mobile-hasContentPadding hasBorder mobile-hasBorder" style="">
         
-            <a itemprop="url" class="" href="https://www.theregister.com/off-prem/2026/12/09/samsung-takes-a-chill-bill-145-billion-for-datacenter-cooling-outfit-modexus/5315465" data-k5a-url="https://www.theregister.com/a/5315465" rel="">
+            <a itemprop="url" class="" href="https://www.theregister.com/public-sector/2026/12/10/uk-public-sectors-annual-microsoft-bill-tops-2b/5315526" data-k5a-url="https://www.theregister.com/a/5315526" rel="">
 
 
 
@@ -2498,13 +2529,13 @@ systems approach
                 <h2 itemprop="headline" 
     class="headline t19"
     style=""
-    >Samsung takes a chill bill: $14.5 billion for datacenter cooling outfit Modexus
+    >UK public sector's annual Microsoft bill tops £2B
 </h2>
                 <p itemprop="description" 
     class="subtitle t14"
     style=""
     >
-    Chaebol clearly thinks the datacenter boom has years to run
+    Spending through discount deals rises 64% since 2020/21, despite expectations it would remain stable
 </p>
 
 
@@ -2516,7 +2547,7 @@ systems approach
 
         </a>
 
-        <time itemprop="datePublished" datetime="2026-12-09T05:40:12+01:00"></time>
+        <time itemprop="datePublished" datetime="2026-12-10T10:30:00+01:00"></time>
     </div>
 </article>
 </div>
@@ -2638,21 +2669,22 @@ systems approach
                     </div>
                 </li>
                 <li
-                data-section="public sector"
-                data-tags="capita,public sector,united kingdom"
+                data-section="security"
+                data-tags="microsoft,patch,remote code execution,security"
                 data-hostname="www.theregister.com"
                 data-source-display-name="www.theregister.com" 
                 data-tab-content="">
                     <figure class="media paywall-position-hidePaywallLabel">
-                        <a href="/public-sector/2026/12/02/capita-pensions-fiasco-leaves-nearly-100000-waiting-until-2029-for-benefit-options/5313739">
-                            <img src="//image.theregister.com/5239035.jpg?imageId=5239035&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=70&height=60" alt="">
+                        <a href="/security/2026/12/09/critical-microsoft-nemesiis-bug-under-widespread-attack-just-hours-after-disclosure/5315704">
+                            <img src="//image.theregister.com/5299596.jpg?imageId=5299596&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=70&height=60" alt="">
                         </a>
                     </figure>
                     <div class="text kicker-position-hideKicker paywall-position-hidePaywallLabel">
-                        <a href="/public-sector/2026/12/02/capita-pensions-fiasco-leaves-nearly-100000-waiting-until-2029-for-benefit-options/5313739">
+                        <a href="/security/2026/12/09/critical-microsoft-nemesiis-bug-under-widespread-attack-just-hours-after-disclosure/5315704">
                             <div class="kicker-paywall-container">
+                                <span class="kicker">Updated</span>
                             </div>
-                            <h4>Capita pensions fiasco leaves nearly 100,000 waiting until 2029 for benefit options</h4>
+                            <h4>Critical Microsoft NemesIIS bug under widespread attack just hours after disclosure</h4>
                             
                         </a>
                     </div>
@@ -2735,7 +2767,8 @@ systems approach
 <div data-element-guid="ea3e891d-a254-4fa5-9e86-0042e6799ec6" class="row small-12 large-12 desktop-space-outsideTop-medium mobile-space-outsideTop-medium" style="">
 	
 <!-- placeholder(#1) -->
-<div data-element-guid="5867f2f9-d789-4ebd-ac97-87265a1e9759" class="column articlesByTag toplist small-12 large-4 small-abs-12 large-abs-4">
+<div data-element-guid="5867f2f9-d789-4ebd-ac97-87265a1e9759" class="column articlesByTag toplist small-12 large-4 small-abs-12 large-abs-4"
+    style="">
     
     <div class="content " style="">
                 <h3 itemprop="headline" class="t30 tm27 font-weight-bold m-font-weight-bold bg-black color_mobile_bg-black font-Roboto underline hasTextPadding mobile-hasTextPadding" style=""><a href="https://beta.theregister.com/tag/ai" aria-label="AI">AI</a></h3>
@@ -2745,7 +2778,7 @@ systems approach
                             <div class="text-container">  
                                     <h4 class="abt-title">Disgruntled Claude user gins up benchmark to nab nerfing AIs</h4>
                                         <p class="abt-subtitle">Biotech CEO tries to prove Claude is sabotaging his code, a charge Anthropic denies</p>
-                                    <time datetime="13 hours ago" class="publishedTime fi-clock">13 hours ago</time>
+                                    <time datetime="1 day ago" class="publishedTime fi-clock">1 day ago</time>
                             </div>
                         </a>
                     </li>
@@ -2754,7 +2787,7 @@ systems approach
                             <div class="text-container">  
                                     <h4 class="abt-title">AI companies are trying to avoid scrutiny by banning benchmark tests</h4>
                                         <p class="abt-subtitle">Academic researchers say the prevalence of benchmark gag clauses has surged</p>
-                                    <time datetime="21 hours ago" class="publishedTime fi-clock">21 hours ago</time>
+                                    <time datetime="1 day ago" class="publishedTime fi-clock">1 day ago</time>
                             </div>
                         </a>
                     </li>
@@ -2764,7 +2797,7 @@ systems approach
                                         <p class="abt-kicker">UPDATED</p>
                                     <h4 class="abt-title">Now we’re starting to see AI bots fake sign-in credentials after learning from past attacks</h4>
                                         <p class="abt-subtitle">AI agent helps intruder raid a logistics firm and two insurers in 5 days</p>
-                                    <time datetime="1 day ago" class="publishedTime fi-clock">1 day ago</time>
+                                    <time datetime="2 days ago" class="publishedTime fi-clock">2 days ago</time>
                             </div>
                         </a>
                     </li>
@@ -2773,7 +2806,7 @@ systems approach
                             <div class="text-container">  
                                     <h4 class="abt-title">AI giants try to solve problem of too many agent standards by creating yet another standards group</h4>
                                         <p class="abt-subtitle">Another competing standard? More like the IEEE of agentic AI</p>
-                                    <time datetime="1 day ago" class="publishedTime fi-clock">1 day ago</time>
+                                    <time datetime="2 days ago" class="publishedTime fi-clock">2 days ago</time>
                             </div>
                         </a>
                     </li>
@@ -2782,7 +2815,7 @@ systems approach
                             <div class="text-container">  
                                     <h4 class="abt-title">Fujitsu's new LLM architecture promises 10x speedup for context-heavy tasks</h4>
                                         <p class="abt-subtitle">Plus a new LLM touting Gemma 4-like performance</p>
-                                    <time datetime="1 day ago" class="publishedTime fi-clock">1 day ago</time>
+                                    <time datetime="2 days ago" class="publishedTime fi-clock">2 days ago</time>
                             </div>
                         </a>
                     </li>
@@ -2792,53 +2825,56 @@ systems approach
 
 
 <!-- placeholder(#2) -->
-<div data-element-guid="e5d90dd5-e92e-472a-9948-b2389698e07e" class="column articlesByTag toplist small-12 large-4 small-abs-12 large-abs-4">
+<div data-element-guid="e5d90dd5-e92e-472a-9948-b2389698e07e" class="column articlesByTag toplist small-12 large-4 small-abs-12 large-abs-4"
+    style="">
     
     <div class="content " style="">
                 <h3 itemprop="headline" class="t30 tm27 font-weight-bold m-font-weight-bold bg-black color_mobile_bg-black font-Roboto underline hasTextPadding mobile-hasTextPadding" style=""><a href="https://beta.theregister.com/security" aria-label="InfoSec">Infosec</a></h3>
             <ul>
                     <li>
-                        <a href="/security/2026/12/09/uk-plans-new-powers-to-keep-suspected-hackers-on-a-tight-leash/5315534">
+                        <a href="/security/2026/12/10/e-tailer-tied-2fa-to-an-employees-phone-then-lost-access-to-accounts-after-they-quit/5315752">
                             <div class="text-container">  
-                                    <h4 class="abt-title">UK plans new powers to keep suspected hackers on a tight leash</h4>
-                                        <p class="abt-subtitle">Computer Misuse Act overhaul also promises a statutory defense for legitimate security research</p>
-                                    <time datetime="58 minutes ago" class="publishedTime fi-clock">58 minutes ago</time>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/security/2026/12/09/openwrt-shrinks-security-support-window-citing-its-small-and-part-time-team/5315472">
-                            <div class="text-container">  
-                                    <h4 class="abt-title">OpenWrt shrinks security support window, citing its small and part-time team</h4>
-                                        <p class="abt-subtitle">This is not great news, given the open-source router OS is widely used by commercial vendors</p>
+                                        <p class="abt-kicker"> PWNED </p>
+                                    <h4 class="abt-title">E-tailer tied 2FA to an employee’s phone - then lost access to accounts after they quit</h4>
+                                        <p class="abt-subtitle">Make sure you don’t have your business accounts ping an individual employee</p>
                                     <time datetime="6 hours ago" class="publishedTime fi-clock">6 hours ago</time>
                             </div>
                         </a>
                     </li>
                     <li>
-                        <a href="/ai-and-ml/2026/12/09/ai-may-have-become-dangerously-radioactive-microsoft-president-warns/5315457">
+                        <a href="/security/2026/12/10/australian-minister-likens-cyberattacks-to-wildfires-manageable-but-inevitable/5315760">
                             <div class="text-container">  
-                                    <h4 class="abt-title">AI may have become dangerously radioactive, Microsoft president warns</h4>
-                                        <p class="abt-subtitle">Calls for government to take over research and cloudy rivals to vet users</p>
-                                    <time datetime="11 hours ago" class="publishedTime fi-clock">11 hours ago</time>
+                                    <h4 class="abt-title">Australian minister likens cyberattacks to wildfires: manageable but inevitable</h4>
+                                        <p class="abt-subtitle">More hacks roil nation after Woolworths closed web stores and told people to shop with DoorDash … which got attacked</p>
+                                    <time datetime="13 hours ago" class="publishedTime fi-clock">13 hours ago</time>
                             </div>
                         </a>
                     </li>
                     <li>
-                        <a href="/patches/2026/12/08/final-patch-tuesday-of-2026-puts-microsoft-on-the-naughty-list-with-1329-cves-2-zero-days/5315419">
+                        <a href="/security/2026/12/10/nvidia-blames-ransomware-gangs-leak-on-third-party-supplier/5315739">
                             <div class="text-container">  
-                                    <h4 class="abt-title">Final Patch Tuesday of 2026 puts Microsoft on the naughty list with 1,329 CVEs, 2 zero-days</h4>
-                                        <p class="abt-subtitle">Record-setting year for Redmond's security flaws</p>
-                                    <time datetime="15 hours ago" class="publishedTime fi-clock">15 hours ago</time>
+                                    <h4 class="abt-title">Nvidia blames ransomware gang's leak on third-party supplier</h4>
+                                        <p class="abt-subtitle">The Gentlemen came calling and the AI chipmaker didn't answer</p>
+                                    <time datetime="16 hours ago" class="publishedTime fi-clock">16 hours ago</time>
                             </div>
                         </a>
                     </li>
                     <li>
-                        <a href="/security/2026/12/08/nine-year-old-linux-kernel-bug-could-let-attackers-snoop-hijack-network-traffic/5315371">
+                        <a href="/security/2026/12/09/critical-microsoft-nemesiis-bug-under-widespread-attack-just-hours-after-disclosure/5315704">
                             <div class="text-container">  
-                                    <h4 class="abt-title">Nine-year-old Linux kernel bug could let attackers snoop, hijack network traffic</h4>
-                                        <p class="abt-subtitle">Here's hoping you're in a kernel update-level holiday lull right about now</p>
-                                    <time datetime="18 hours ago" class="publishedTime fi-clock">18 hours ago</time>
+                                        <p class="abt-kicker">Updated</p>
+                                    <h4 class="abt-title">Critical Microsoft NemesIIS bug under widespread attack just hours after disclosure</h4>
+                                        <p class="abt-subtitle">Thanks, AI </p>
+                                    <time datetime="19 hours ago" class="publishedTime fi-clock">19 hours ago</time>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/security/2026/12/09/hargreaves-lansdown-breach-exposes-investor-details-and-holdings-balances/5315649">
+                            <div class="text-container">  
+                                    <h4 class="abt-title">Hargreaves Lansdown breach exposes investor details and holdings balances</h4>
+                                        <p class="abt-subtitle">Investment platform says funds are safe, but won't say how many clients were affected</p>
+                                    <time datetime="22 hours ago" class="publishedTime fi-clock">22 hours ago</time>
                             </div>
                         </a>
                     </li>
@@ -2848,7 +2884,8 @@ systems approach
 
 
 <!-- placeholder(#3) -->
-<div data-element-guid="83da923f-416e-4549-8d8f-1b9302e80c05" class="column articlesByTag toplist small-12 large-4 small-abs-12 large-abs-4">
+<div data-element-guid="83da923f-416e-4549-8d8f-1b9302e80c05" class="column articlesByTag toplist small-12 large-4 small-abs-12 large-abs-4"
+    style="">
     
     <div class="content " style="">
                 <h3 itemprop="headline" class="t30 tm27 font-weight-bold m-font-weight-bold bg-black color_mobile_bg-black underline hasTextPadding mobile-hasTextPadding" style=""><a href="https://beta.theregister.com/tag/FOSS">FOSS</a></h3>
@@ -2858,7 +2895,7 @@ systems approach
                             <div class="text-container">  
                                     <h4 class="abt-title">LibreOffice downloads and donations surge as Europe grows wary of US tech</h4>
                                         <p class="abt-subtitle">Maybe threats, tariffs, and capricious policies aren't great for business</p>
-                                    <time datetime="16 hours ago" class="publishedTime fi-clock">16 hours ago</time>
+                                    <time datetime="1 day ago" class="publishedTime fi-clock">1 day ago</time>
                             </div>
                         </a>
                     </li>
@@ -2867,7 +2904,7 @@ systems approach
                             <div class="text-container">  
                                     <h4 class="abt-title">SQLite 3.55.0 ends the database's entirely human-written run</h4>
                                         <p class="abt-subtitle">Creator turns to coding assistants as AI-generated bug reports swamp small team</p>
-                                    <time datetime="18 hours ago" class="publishedTime fi-clock">18 hours ago</time>
+                                    <time datetime="1 day ago" class="publishedTime fi-clock">1 day ago</time>
                             </div>
                         </a>
                     </li>
@@ -2876,7 +2913,7 @@ systems approach
                             <div class="text-container">  
                                     <h4 class="abt-title">LLMs are driving Lisp OS experimentation</h4>
                                         <p class="abt-subtitle">Claude and kin lend a hand to computing's more unconventional projects</p>
-                                    <time datetime="19 hours ago" class="publishedTime fi-clock">19 hours ago</time>
+                                    <time datetime="1 day ago" class="publishedTime fi-clock">1 day ago</time>
                             </div>
                         </a>
                     </li>
@@ -2885,7 +2922,7 @@ systems approach
                             <div class="text-container">  
                                     <h4 class="abt-title">Alpine Linux gives the all clear for AI-assisted code </h4>
                                         <p class="abt-subtitle">New contribution policy bars chatbot credits in commits, while downstream Nura maintains its ban</p>
-                                    <time datetime="1 day ago" class="publishedTime fi-clock">1 day ago</time>
+                                    <time datetime="2 days ago" class="publishedTime fi-clock">2 days ago</time>
                             </div>
                         </a>
                     </li>
@@ -2894,7 +2931,7 @@ systems approach
                             <div class="text-container">  
                                     <h4 class="abt-title">Good news, everyone! Fortnite on Linux is in beta</h4>
                                         <p class="abt-subtitle">Commercial reality pushes for signed, sealed kernels and more</p>
-                                    <time datetime="4 days ago" class="publishedTime fi-clock">4 days ago</time>
+                                    <time datetime="5 days ago" class="publishedTime fi-clock">5 days ago</time>
                             </div>
                         </a>
                     </li>
@@ -2903,7 +2940,7 @@ systems approach
                             <div class="text-container">  
                                     <h4 class="abt-title">Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap</h4>
                                         <p class="abt-subtitle">Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement</p>
-                                    <time datetime="5 days ago" class="publishedTime fi-clock">5 days ago</time>
+                                    <time datetime="6 days ago" class="publishedTime fi-clock">6 days ago</time>
                             </div>
                         </a>
                     </li>
@@ -2930,7 +2967,7 @@ systems approach
                     <div class="definitionInfo">
                         <p></p>
                         <span></span>
-                        <button class="definitionClose">&#10005;</button>
+                        <button class="definitionClose" aria-label="Close">&#10005;</button>
                     </div>
                 </div>
             </template>
@@ -3241,8 +3278,8 @@ systems approach
 
 
 
-<script src="/view-resources/baseview/public/common/build/baseview_dependencies_dom.js?v=1796223354-L4" data-cookieconsent="ignore"></script>
-<script src="/view-resources/baseview/public/common/adLabel.js?v=1796223354-L4"></script>
+<script src="/view-resources/baseview/public/common/build/baseview_dependencies_dom.js?v=1796891227-L4" data-cookieconsent="ignore"></script>
+<script src="/view-resources/baseview/public/common/adLabel.js?v=1796891227-L4"></script>
 
         <script data-cookieconsent="ignore">
             window.dachserData.handlers = {

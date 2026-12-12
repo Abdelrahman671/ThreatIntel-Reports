@@ -83,7 +83,7 @@
 
 
 
-<script type="module" src="/static/js/dist/darkModeFaviconToggle.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/darkModeFaviconToggle.bundle.js?590218111226" ></script>
 
 
 <!-- ====== FAVICONS ======= -->
@@ -176,11 +176,11 @@
         
         
 
-        <link rel="stylesheet" href="/static/css/techtarget_app.css?154715101226">
+        <link rel="stylesheet" href="/static/css/techtarget_app.css?510218111226">
 
         
 
-<script type="text/javascript" src="/static/js/ad_blocker_recovery.js?574415101226" defer></script>
+<script type="text/javascript" src="/static/js/ad_blocker_recovery.js?240118111226" defer></script>
 
 <!-- These are the 2 necessary scripts for the ad recovery message to work -->
     <script data-osano="MARKETING" async src="https://fundingchoicesmessages.google.com/i/pub-8553262192892817?ers=1" nonce="RORABhIXgMhQdZXbks8fZQ"></script>
@@ -209,7 +209,7 @@
 
         
 
-<script src="/static/js/jquery_360.min.js?574415101226"></script>
+<script src="/static/js/jquery_360.min.js?240118111226"></script>
 
         
 
@@ -397,7 +397,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
 
-<script type="module" src="/static/js/dist/lyticsHelper.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/lyticsHelper.bundle.js?590218111226" ></script>
 
 
         
@@ -405,7 +405,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <!-- HTMX for dynamic content loading -->
         
 
-<script src="/static/js/htmx_204.min.js?574415101226"></script>
+<script src="/static/js/htmx_204.min.js?240118111226"></script>
 
 
         
@@ -415,13 +415,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         
             
 
-<script type="text/javascript" src="/static/js/mailcheck.min.js?574415101226" defer></script>
-<script type="text/javascript" src="/static/js/dive_mailcheck.js?574415101226" defer></script>
+<script type="text/javascript" src="/static/js/mailcheck.min.js?240118111226" defer></script>
+<script type="text/javascript" src="/static/js/dive_mailcheck.js?240118111226" defer></script>
 
         
 
         
-        <script src="/static/js/app.js?574415101226" defer></script>
+        <script src="/static/js/app.js?240118111226" defer></script>
 
         
             <script type="text/javascript">
@@ -434,7 +434,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 
             </script>
         
-        <script type="text/javascript" src="/static/js/divecounter.js?574415101226"></script>
+        <script type="text/javascript" src="/static/js/divecounter.js?240118111226"></script>
 
         
 
@@ -442,32 +442,48 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             
 <script type="text/javascript">
     function read_cookie(cookieName) {
-        var re = new RegExp('[; ]'+cookieName+'=([^\\s;]*)');
-        var sMatch = (' '+document.cookie).match(re);
+        const re = new RegExp('[; ]' + cookieName + '=([^\\s;]*)');
+        const sMatch = (' ' + document.cookie).match(re);
         if (cookieName && sMatch) return unescape(sMatch[1]);
         return '';
     }
 
-    var script = document.createElement('script');
+    const script = document.createElement('script');
     script.type = 'text/javascript';
     script.async = true;
     script.addEventListener('load', function(e) {
-        // we only pass the template this context variable on newsposts
+        
+        let sailthru_id;
         let informaData = false;
         
             informaData = {"canonicalUrl": "https://www.techtarget.com/news/Ransomware-negotiations-An-inside-look-at-the-process/839121/", "pageIsSponsored": false, "pageSponsor": "", "contentAuthor": "Rob Wright", "contentPubDate": "2021-03-29 15:58:00", "pageID": "newspost 839121", "pageTitle": "Ransomware negotiations: An inside look at the process", "pageType": "article", "primaryTerm": "Cybersecurity", "secondaryTerm": ""};
         
         if (window.IIRISTracker) {
-            var sailthru_id = read_cookie('sailthru_hid');
+            sailthru_id = read_cookie('sailthru_hid');
             if (sailthru_id.length > 56) {
               sailthru_id = sailthru_id.slice(32,56);
             }
 
-            var notProduction = 'False' === 'True';
-            var domain = 'www.techtarget.com'.split('.')[1];
-            // on non-prod environment, there is specific collector domain to send the data to.
-            var cDomain = notProduction ? 'com-informa-prod1.mini.snplow.net' : 'c.' + domain + '.com' // removed .com previous line
-            var cfg = {
+            const notProduction = 'False' === 'True';
+
+            
+            const hostnameSplit = 'www.techtarget.com'.split('.');
+            let subdomain, 
+                domain, 
+                domainWithoutSuffix, 
+                publicSuffixArray; 
+            if (hostnameSplit.length >= 3) {
+                [subdomain, domainWithoutSuffix, ...publicSuffixArray] = hostnameSplit;
+                domain = domainWithoutSuffix + '.' + publicSuffixArray.join('.');
+            } else {
+                
+                domain = 'www.techtarget.com';
+                domainWithoutSuffix = 'www.techtarget.com';
+            }
+
+            
+            const cDomain = notProduction ? 'com-informa-prod1.mini.snplow.net' : `c.${domain}`;
+            const cfg = {
                 config: {
                     td: {},
                     snowplow: {
@@ -475,16 +491,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                     }
                 }
             };
+            
             cfg.config.idsource = 'sailthruid';
-            cfg.config.snowplow.appId = domain;
+            cfg.config.snowplow.appId = domainWithoutSuffix;
             cfg.config.snowplow.cDomain = cDomain;
             cfg.config.td.lob = 'it';
-            cfg.config.td.domain = domain;
+            cfg.config.td.domain = domainWithoutSuffix;
             cfg.config.snowplow.contentTagEnabled = !!informaData
             cfg.config.snowplow.context = informaData
             window.IIRISTracker.initConfig(cfg);
             window.IIRISTracker.setTrackingUID(sailthru_id);
-            var irisEvt = new Event('trackerLoaded');
+            const irisEvt = new Event('trackerLoaded');
             window.dispatchEvent(irisEvt);
         } else {
             window.addEventListener('trackerLoaded', function(evt) {
@@ -646,7 +663,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
             
 
-<script type="module" src="/static/js/dist/activityTracking.bundle.js?344715101226" defer></script>
+<script type="module" src="/static/js/dist/activityTracking.bundle.js?590218111226" defer></script>
 
         
 
@@ -666,7 +683,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </script>
         <!-- for modal signup form -->
 
-        <script type="text/javascript" src="/static/js/jquery.simplemodal.divefork.min.js?574415101226" defer></script>
+        <script type="text/javascript" src="/static/js/jquery.simplemodal.divefork.min.js?240118111226" defer></script>
 
         
 
@@ -735,7 +752,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
                 var clean_text = escapeHtml(j_words.textContent);
                 var img = document.createElement('img');
-                img.src = '/static/img/social_icons/twitter-follow-icon.png?574415101226';
+                img.src = '/static/img/social_icons/twitter-follow-icon.png?240118111226';
                 img.alt = shareOnTwitterText;
                 img.loading = 'lazy';
 
@@ -804,17 +821,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         
 
-<script type="module" src="/static/js/dist/signupReferrer.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/signupReferrer.bundle.js?590218111226" ></script>
 
 
         
             
 
-<script type="module" src="/static/js/dist/searchTracking.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/searchTracking.bundle.js?590218111226" ></script>
 
             
 
-<script type="module" src="/static/js/dist/navRelatedQuestionsTracking.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/navRelatedQuestionsTracking.bundle.js?590218111226" ></script>
 
         
 
@@ -830,7 +847,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
 
-    <script type="text/javascript" src="/static/js/prestitial.js?574415101226"></script>
+    <script type="text/javascript" src="/static/js/prestitial.js?240118111226"></script>
 
 
 
@@ -873,7 +890,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
 
-<script type="text/javascript" src="/static/js/dist/adTemplates.bundle.js?344715101226" defer></script>
+<script type="text/javascript" src="/static/js/dist/adTemplates.bundle.js?590218111226" defer></script>
 <script>
     const desktopWidth = 1024;
     
@@ -966,7 +983,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script>window.fallbackAds = '[]'</script>
 
 
-<script type="module" src="/static/js/dist/onBoardDiagnostics.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/onBoardDiagnostics.bundle.js?590218111226" ></script>
 
 
 
@@ -1485,20 +1502,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 </a>
                 <button class="mobile-menu-toggle">
                     
-                    <img src="/static/img/menu_icons/menu_search.svg?574415101226" alt="menu" loading="lazy">
+                    <img src="/static/img/menu_icons/menu_search.svg?240118111226" alt="menu" loading="lazy">
                 </button>
                 <!-- newsletter and search, only shown on desktop -->
                 <ul class="desktop-menu-sub list-no-bullets">
                     <li>
                         <button class="search-toggle search-button-front analytics t-search-navigation-top">
                             
-                            <img src="/static/img/menu_icons/ai_search_black.svg?574415101226" alt="search" width="16" height="16" loading="lazy">
+                            <img src="/static/img/menu_icons/ai_search_black.svg?240118111226" alt="search" width="16" height="16" loading="lazy">
                         </button>
                     </li>
                     <li>
 
                         <a href="/signup/?signup_location=header" rel="nofollow" class="nav-menu-item nav-signup-button desktop-nav-signup-button tt-desktop-nav-signup-button analytics t-signup-navigation button">
-                            <img src="/static/img/email_icons/email-icon-black.png?574415101226" width="16" height="11" loading="lazy" alt="">
+                            <img src="/static/img/email_icons/email-icon-black.png?240118111226" width="16" height="11" loading="lazy" alt="">
                             Sign up
                         </a>
                     </li>
@@ -1521,10 +1538,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div class="menu-search-input-wrap">
                 <input id="search-desktop" type="search" name="q" placeholder="Ask a question..." data-role="none" autocomplete="off">
                 <button type="button" class="close menu-search-close" aria-label="Close search">
-                    <img src="/static/img/menu_icons/close.svg?574415101226" width="16" height="16" alt="" loading="lazy">
+                    <img src="/static/img/menu_icons/close.svg?240118111226" width="16" height="16" alt="" loading="lazy">
                 </button>
                 <button type="submit" value="" data-role="none" class="search-button-front menu-search-submit analytics t-search-navigation-drawer" aria-label="Search">
-                    <img src="/static/img/menu_icons/ai_search.svg?574415101226" alt="" height="16" width="16" loading="lazy">
+                    <img src="/static/img/menu_icons/ai_search.svg?240118111226" alt="" height="16" width="16" loading="lazy">
                     <span class="menu-search-spinner" aria-hidden="true"></span>
                 </button>
             </div>
@@ -1769,11 +1786,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
 
-<script type="module" src="/static/js/dist/navSignupHelper.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/navSignupHelper.bundle.js?590218111226" ></script>
 
 
 
-<script type="module" src="/static/js/dist/techtargetNav.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/techtargetNav.bundle.js?590218111226" ></script>
 
 
 <script>
@@ -1926,7 +1943,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   
 
-<script type="module" src="/static/js/dist/articleTooltip.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/articleTooltip.bundle.js?590218111226" ></script>
 
 
 
@@ -1938,7 +1955,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="javascript:void(0)"
            aria-label="Share article"
            class="social-icon-article social-icon-share analytics t-article-byline-social-share">
-            <img src="/static/img/social_icons/share-icon.svg?574415101226" alt="">
+            <img src="/static/img/social_icons/share-icon.svg?240118111226" alt="">
             <span class="social-icon__text">Share</span>
         </a>
         <div class="social-icon-share--tooltip">
@@ -1948,13 +1965,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                        aria-label="Copy link"
                        class="social-icon-article share-copy-link analytics t-article-byline-social-copy"
                        data-copy-url="https://www.techtarget.com/news/Ransomware-negotiations-An-inside-look-at-the-process/839121/">
-                        <img src="/static/img/social_icons/share_dropdown/share-link-box.svg?574415101226" alt="">
+                        <img src="/static/img/social_icons/share_dropdown/share-link-box.svg?240118111226" alt="">
                         <span class="social-icon__text share-dropdown__text">Copy link</span>
                     </a>
                 </li>
                 <li class="share-icon-list">
-                    <a href="/cdn-cgi/l/email-protection#28177b5d4a424d4b5c157a49465b47455f495a4d0d1a18464d4f475c41495c4147465b0d1b690d1a1869460d1a1841465b414c4d0d1a18444747430d1a18495c0d1a185c404d0d1a18585a474b4d5b5b0e494558136a474c5115405c5c585b0d1b6907075f5f5f065c4d4b405c495a4f4d5c064b474507464d5f5b077a49465b47455f495a4d05464d4f475c41495c4147465b0569460541465b414c4d054447474305495c055c404d05585a474b4d5b5b07101b11191a1907" aria-label="Share article with email" class="social-icon-article analytics t-article-byline-social-email">
-                        <img src="/static/img/social_icons/share_dropdown/email.svg?574415101226" alt="">
+                    <a href="/cdn-cgi/l/email-protection#66593513040c0305125b34070815090b1107140343545608030109120f07120f09081543552743545627084354560f08150f02034354560a09090d4354560712435456120e034354561614090503151540070b165d2409021f5b0e121216154355274949111111481203050e1207140103124805090b49080311154934070815090b110714034b08030109120f07120f0908154b27084b0f08150f02034b0a09090d4b07124b120e034b16140905031515495e555f57545749" aria-label="Share article with email" class="social-icon-article analytics t-article-byline-social-email">
+                        <img src="/static/img/social_icons/share_dropdown/email.svg?240118111226" alt="">
                         <span class="social-icon__text share-dropdown__text">Email</span>
                     </a>
                 </li>
@@ -1963,7 +1980,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                        aria-label="Share article to Linkedin"
                        target="_blank"
                        class="social-icon-article analytics t-article-byline-social-linkedin">
-                        <img src="/static/img/social_icons/share_dropdown/linkedin.svg?574415101226" alt="">
+                        <img src="/static/img/social_icons/share_dropdown/linkedin.svg?240118111226" alt="">
                         <span class="social-icon__text share-dropdown__text">LinkedIn</span>
                     </a>
                 </li>
@@ -1972,7 +1989,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                        aria-label="Share article to X/Twitter"
                        target="_blank"
                        class="social-icon-article analytics t-article-byline-social-twitter">
-                        <img src="/static/img/social_icons/share_dropdown/x.svg?574415101226" alt="">
+                        <img src="/static/img/social_icons/share_dropdown/x.svg?240118111226" alt="">
                         <span class="social-icon__text share-dropdown__text">X/Twitter</span>
                     </a>
                 </li>
@@ -1981,7 +1998,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                        aria-label="Share article to Facebook"
                        target="_blank"
                        class="social-icon-article analytics t-article-byline-social-facebook">
-                        <img src="/static/img/social_icons/share_dropdown/facebook.svg?574415101226" alt="">
+                        <img src="/static/img/social_icons/share_dropdown/facebook.svg?240118111226" alt="">
                         <span class="social-icon__text share-dropdown__text">Facebook</span>
                     </a>
                 </li>
@@ -1990,7 +2007,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                     <a href="javascript:window.print()"
                        aria-label="Print article"
                        class="analytics t-article-byline-social-print social-icon-article js-social-icon-print">
-                        <img src="/static/img/social_icons/share_dropdown/print.svg?574415101226" alt="">
+                        <img src="/static/img/social_icons/share_dropdown/print.svg?240118111226" alt="">
                         <span class="social-icon__text share-dropdown__text">Print</span>
                     </a>
                 </li>
@@ -2009,7 +2026,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
          target="_blank"
          data-tooltip="Add us as a Google Preferred Source to see more of our articles in your search results."
          class="social-icon-article google-preferred analytics t-article-byline-social-google">
-        <img src="/static/img/social_icons/article_page/bookmark-add.svg?574415101226" alt="">
+        <img src="/static/img/social_icons/article_page/bookmark-add.svg?240118111226" alt="">
         <span class="social-icon__text">Add us on Google</span>
       </a>
     </li>
@@ -2317,7 +2334,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   
 
-<script type="module" src="/static/js/dist/articleTooltip.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/articleTooltip.bundle.js?590218111226" ></script>
 
 
 
@@ -2332,7 +2349,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
          target="_blank"
          data-tooltip="Add us as a Google Preferred Source to see more of our articles in your search results."
          class="social-icon-article google-preferred analytics t-article-end-social-google">
-        <img src="/static/img/social_icons/article_page/bookmark-add.svg?574415101226" alt="">
+        <img src="/static/img/social_icons/article_page/bookmark-add.svg?240118111226" alt="">
         <span class="social-icon__text">Add us on Google</span>
       </a>
     </li>
@@ -2342,7 +2359,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="javascript:void(0)"
            aria-label="Share article"
            class="social-icon-article social-icon-share analytics t-article-end-social-share">
-            <img src="/static/img/social_icons/share-icon.svg?574415101226" alt="">
+            <img src="/static/img/social_icons/share-icon.svg?240118111226" alt="">
             
             <span class="social-icon__text">Share</span>
         </a>
@@ -2352,14 +2369,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 <a href="javascript:void(0)"
                    class="social-icon-article share-copy-link analytics t-article-end-social-copy"
                    data-copy-url="https://www.techtarget.com/news/Ransomware-negotiations-An-inside-look-at-the-process/839121/">
-                <img src="/static/img/social_icons/share_dropdown/share-link-box.svg?574415101226" alt="">
+                <img src="/static/img/social_icons/share_dropdown/share-link-box.svg?240118111226" alt="">
                 
                 <span class="social-icon__text share-dropdown__text">Copy link</span>
                 </a>
             </li>
             <li class="share-icon-list">
-                <a href="/cdn-cgi/l/email-protection#645b3711060e0107105936050a170b09130516014156540a01030b100d05100d0b0a17415725415654250a4156540d0a170d0001415654080b0b0f4156540510415654100c0141565414160b07011717420509145f260b001d590c101014174157254b4b1313134a1001070c1005160301104a070b094b0a0113174b36050a170b0913051601490a01030b100d05100d0b0a1749250a490d0a170d000149080b0b0f49051049100c014914160b070117174b5c575d5556554b" aria-label="Share article with email" class="social-icon-article analytics t-article-end-social-email">
-                    <img src="/static/img/social_icons/share_dropdown/email.svg?574415101226" alt="">
+                <a href="/cdn-cgi/l/email-protection#c8f79bbdaaa2adabbcf59aa9a6bba7a5bfa9baadedfaf8a6adafa7bca1a9bca1a7a6bbedfb89edfaf889a6edfaf8a1a6bba1acadedfaf8a4a7a7a3edfaf8a9bcedfaf8bca0adedfaf8b8baa7abadbbbbeea9a5b8f38aa7acb1f5a0bcbcb8bbedfb89e7e7bfbfbfe6bcadaba0bca9baafadbce6aba7a5e7a6adbfbbe79aa9a6bba7a5bfa9baade5a6adafa7bca1a9bca1a7a6bbe589a6e5a1a6bba1acade5a4a7a7a3e5a9bce5bca0ade5b8baa7abadbbbbe7f0fbf1f9faf9e7" aria-label="Share article with email" class="social-icon-article analytics t-article-end-social-email">
+                    <img src="/static/img/social_icons/share_dropdown/email.svg?240118111226" alt="">
                     
                     <span class="social-icon__text share-dropdown__text">Email</span>
                 </a>
@@ -2369,7 +2386,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                aria-label="Share article to Linkedin"
                target="_blank"
                class="social-icon-article analytics t-article-end-social-linkedin">
-                <img src="/static/img/social_icons/share_dropdown/linkedin.svg?574415101226" alt="">
+                <img src="/static/img/social_icons/share_dropdown/linkedin.svg?240118111226" alt="">
                 <span class="social-icon__text share-dropdown__text">LinkedIn</span>
             </a>
             </li>
@@ -2378,7 +2395,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                aria-label="Share article to X/Twitter"
                target="_blank"
                class="social-icon-article analytics t-article-end-social-twitter">
-                <img src="/static/img/social_icons/share_dropdown/x.svg?574415101226" alt="">
+                <img src="/static/img/social_icons/share_dropdown/x.svg?240118111226" alt="">
                 <span class="social-icon__text share-dropdown__text">X/Twitter</span>
             </a>
             </li>
@@ -2387,7 +2404,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                    aria-label="Share article to Facebook"
                    target="_blank"
                    class="social-icon-article analytics t-article-end-social-facebook">
-                    <img src="/static/img/social_icons/share_dropdown/facebook.svg?574415101226" alt="">
+                    <img src="/static/img/social_icons/share_dropdown/facebook.svg?240118111226" alt="">
                     <span class="social-icon__text share-dropdown__text">Facebook</span>
                 </a>
             </li>
@@ -2397,7 +2414,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                
                aria-label="Print article"
                class="analytics t-article-end-social-print social-icon-article js-social-icon-print">
-                <img src="/static/img/social_icons/share_dropdown/print.svg?574415101226" alt="">
+                <img src="/static/img/social_icons/share_dropdown/print.svg?240118111226" alt="">
                 
                 <span class="social-icon__text share-dropdown__text">Print</span>
             </a>
@@ -2504,7 +2521,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="https://www.google.com/recaptcha/api.js?render=6Lc-lpYsAAAAAMhweO3XD1__w-vHSSOVRRpARwEM" async defer></script>
 
 
-<script type="module" src="/static/js/dist/editorialGate.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/editorialGate.bundle.js?590218111226" ></script>
 
 
     
@@ -2536,9 +2553,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <form class="form js-form-email-validate" name="signup" action="/signup/Cybersecurity/" method="POST">
                 
 
-                <label for="id_d7fa40_email" class="email-input js-email-input">
+                <label for="id_b22e20_email" class="email-input js-email-input">
                     <span class="screen-reader-text">Email:</span>
-                    <input type="email" name="email" placeholder="Work email address" class="email" maxlength="320" required id="id_d7fa40_email">
+                    <input type="email" name="email" placeholder="Work email address" class="email" maxlength="320" required id="id_b22e20_email">
                 </label>
 
                 <span class="captcha-container">
@@ -2556,7 +2573,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 <input type="hidden" name="referral_url">
 
                 
-                    <input type="hidden" name="js_enabled" value="0" id="id_d7fa40_js_enabled">
+                    <input type="hidden" name="js_enabled" value="0" id="id_b22e20_js_enabled">
                 
 
                 
@@ -2581,7 +2598,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 
                 
 
-<script type="module" src="/static/js/dist/sendEmailToLytics.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/sendEmailToLytics.bundle.js?590218111226" ></script>
 
                 
                 <label class="error email_error" style="display:none;">A valid email address is required.</label>
@@ -2652,11 +2669,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
             </a>
             <figcaption>
-                <img class="feed__attribution-icon" src="/static/images/info-icon.png?574415101226" width="16" height="16" alt="Image attribution tooltip" tabindex="0">
+                <img class="feed__attribution-icon" src="/static/images/info-icon.png?240118111226" width="16" height="16" alt="Image attribution tooltip" tabindex="0">
                 
                     <div class="feed__attribution">Brand Experience Team/TechTarget</div>
                 
-                <img class="feed__attribution-icon" src="/static/images/info-icon.png?574415101226" width="16" height="16" alt="Image attribution tooltip" tabindex="-1">
+                <img class="feed__attribution-icon" src="/static/images/info-icon.png?240118111226" width="16" height="16" alt="Image attribution tooltip" tabindex="-1">
             </figcaption>
         </figure>
     </div>
@@ -2730,9 +2747,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <form class="form js-form-email-validate" name="signup" action="/signup/Cybersecurity/" method="POST">
                 
 
-                <label for="id_db99de_email" class="email-input js-email-input">
+                <label for="id_ea593f_email" class="email-input js-email-input">
                     <span class="screen-reader-text">Email:</span>
-                    <input type="email" name="email" placeholder="Work email address" class="email" maxlength="320" required id="id_db99de_email">
+                    <input type="email" name="email" placeholder="Work email address" class="email" maxlength="320" required id="id_ea593f_email">
                 </label>
 
                 <span class="captcha-container">
@@ -2750,7 +2767,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 <input type="hidden" name="referral_url">
 
                 
-                    <input type="hidden" name="js_enabled" value="0" id="id_db99de_js_enabled">
+                    <input type="hidden" name="js_enabled" value="0" id="id_ea593f_js_enabled">
                 
 
                 
@@ -2775,7 +2792,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 
                 
 
-<script type="module" src="/static/js/dist/sendEmailToLytics.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/sendEmailToLytics.bundle.js?590218111226" ></script>
 
                 
                 <label class="error email_error" style="display:none;">A valid email address is required.</label>
@@ -2819,6 +2836,40 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     
         <img
         class="carousel-item__image"
+        src="https://imgproxy.divecdn.com/vuVyGjoBaEatULvhZwbNftSP5XoIwm7XO-rkqbkMCUU/g:ce/rs:fill:1200:675:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMDEzNTE5MzIxLmpwZw==.webp"
+        width="1200" height="675"
+        srcset="https://imgproxy.divecdn.com/YSaD_19qdo-Pko4x-X8bEMI_SjwvEEL11BWnCgOaag0/g:ce/rs:fill:300:169:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMDEzNTE5MzIxLmpwZw==.webp 300w, https://imgproxy.divecdn.com/7uEiQw9SJIS0Q6mi3vbyOX-cJV-3ede2BVOmc_yORIM/g:ce/rs:fill:600:338:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMDEzNTE5MzIxLmpwZw==.webp 600w, https://imgproxy.divecdn.com/vuVyGjoBaEatULvhZwbNftSP5XoIwm7XO-rkqbkMCUU/g:ce/rs:fill:1200:675:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMDEzNTE5MzIxLmpwZw==.webp 1200w"
+        sizes="(min-width: 40em ) 25vw, 100vw"
+        alt="Photo shows LG Energy Solution facility in Frankfurt, Germany."
+        
+        >
+    
+
+        </div>
+    
+        <div class="proximized_carousel_image" id="carousel_1">
+            
+
+    
+        <img
+        class="carousel-item__image"
+        src="https://imgproxy.divecdn.com/r2jOjc2a4Mvx5ECqRSGEY_bVZiLOixnacKP5mPlYT-I/g:ce/rs:fill:1200:675:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9SQk5aLmpwZw==.webp"
+        width="1200" height="675"
+        srcset="https://imgproxy.divecdn.com/GkYkvQME4Qa1kNqD1G6bau2icwdc1pmhGqWZwguzx0k/g:ce/rs:fill:300:169:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9SQk5aLmpwZw==.webp 300w, https://imgproxy.divecdn.com/BOnqAIkKqfjOzhZXf173rFochwWiCAXom6vCIrQ9Bd8/g:ce/rs:fill:600:338:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9SQk5aLmpwZw==.webp 600w, https://imgproxy.divecdn.com/r2jOjc2a4Mvx5ECqRSGEY_bVZiLOixnacKP5mPlYT-I/g:ce/rs:fill:1200:675:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9SQk5aLmpwZw==.webp 1200w"
+        sizes="(min-width: 40em ) 25vw, 100vw"
+        alt="A general view of Reserve Bank of New Zealand (RBNZ) signage"
+        
+        >
+    
+
+        </div>
+    
+        <div class="proximized_carousel_image" id="carousel_2">
+            
+
+    
+        <img
+        class="carousel-item__image"
         src="https://imgproxy.divecdn.com/21FPtT1062SI5PZ25q0eJyRf1RiqqMDhLybVYPdRB_A/g:ce/rs:fill:1200:675:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xNzc4MTc2OTg3LmpwZw==.webp"
         width="1200" height="675"
         srcset="https://imgproxy.divecdn.com/AWrytHX-Szn_LPxJtTfMclXWSGz5N43go_PDnuaKaUQ/g:ce/rs:fill:300:169:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xNzc4MTc2OTg3LmpwZw==.webp 300w, https://imgproxy.divecdn.com/u7twiu7bTvT46pdKIZ4ONtgIsk5anwvZO32yLrvXWX4/g:ce/rs:fill:600:338:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xNzc4MTc2OTg3LmpwZw==.webp 600w, https://imgproxy.divecdn.com/21FPtT1062SI5PZ25q0eJyRf1RiqqMDhLybVYPdRB_A/g:ce/rs:fill:1200:675:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xNzc4MTc2OTg3LmpwZw==.webp 1200w"
@@ -2830,7 +2881,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         </div>
     
-        <div class="proximized_carousel_image" id="carousel_1">
+        <div class="proximized_carousel_image" id="carousel_3">
             
 
     
@@ -2847,7 +2898,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         </div>
     
-        <div class="proximized_carousel_image" id="carousel_2">
+        <div class="proximized_carousel_image" id="carousel_4">
             
 
     
@@ -2864,7 +2915,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         </div>
     
-        <div class="proximized_carousel_image" id="carousel_3">
+        <div class="proximized_carousel_image" id="carousel_5">
             
 
     
@@ -2881,7 +2932,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         </div>
     
-        <div class="proximized_carousel_image" id="carousel_4">
+        <div class="proximized_carousel_image" id="carousel_6">
             
 
     
@@ -2898,7 +2949,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         </div>
     
-        <div class="proximized_carousel_image" id="carousel_5">
+        <div class="proximized_carousel_image" id="carousel_7">
             
 
     
@@ -2915,40 +2966,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         </div>
     
-        <div class="proximized_carousel_image" id="carousel_6">
-            
-
-    
-        <img
-        class="carousel-item__image"
-        src="https://imgproxy.divecdn.com/uPHC3TbyTc3oLb0uMiZ8x-uvP6VZkLHifkfLBvyuuSA/g:ce/rs:fill:1200:675:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9GQUEuanBn.webp"
-        width="1200" height="675"
-        srcset="https://imgproxy.divecdn.com/5jA3jbxRzrA9pL52bK5OaifDCHAnLRJ4FmDq2bmoKXA/g:ce/rs:fill:300:169:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9GQUEuanBn.webp 300w, https://imgproxy.divecdn.com/xWwrjmt_JarmCTSH_4zx4srnP4-P5ys5G9DmSamKt4Y/g:ce/rs:fill:600:338:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9GQUEuanBn.webp 600w, https://imgproxy.divecdn.com/uPHC3TbyTc3oLb0uMiZ8x-uvP6VZkLHifkfLBvyuuSA/g:ce/rs:fill:1200:675:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9GQUEuanBn.webp 1200w"
-        sizes="(min-width: 40em ) 25vw, 100vw"
-        alt="American Airlines Airbus A321 Aircraft at Los Angeles International Airport LAX"
-        
-        >
-    
-
-        </div>
-    
-        <div class="proximized_carousel_image" id="carousel_7">
-            
-
-    
-        <img
-        class="carousel-item__image"
-        src="https://imgproxy.divecdn.com/EfbcAIYzVgJwGiaDRHY20h2BvHq7VKc0NXtAynRMKx8/g:ce/rs:fill:1200:675:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMzA0NTg5ODA0LmpwZw==.webp"
-        width="1200" height="675"
-        srcset="https://imgproxy.divecdn.com/Os_wUqbJDg0RgBmZLoF5TnpQhSPNShBb2FVMsKtpI30/g:ce/rs:fill:300:169:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMzA0NTg5ODA0LmpwZw==.webp 300w, https://imgproxy.divecdn.com/vJIg3JVPPQcvWojDWv6B_utpDfJ3xjHb4EJVUZwlP1E/g:ce/rs:fill:600:338:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMzA0NTg5ODA0LmpwZw==.webp 600w, https://imgproxy.divecdn.com/EfbcAIYzVgJwGiaDRHY20h2BvHq7VKc0NXtAynRMKx8/g:ce/rs:fill:1200:675:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMzA0NTg5ODA0LmpwZw==.webp 1200w"
-        sizes="(min-width: 40em ) 25vw, 100vw"
-        alt="Image of a person holding a phone with an error notification when trying to send a message."
-        
-        >
-    
-
-        </div>
-    
 </div>
 
 
@@ -2956,7 +2973,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="https://d12v9rtnomnebu.cloudfront.net/carousel/glider.min.js" defer></script>
 <script>
 window.carouselData = {};
-window.carouselData.carouselStories = [{"title": "6 IAM trends to watch in 2027", "link": "https://www.techtarget.com/news/6-iam-trends-to-watch-in-2027/877056/", "pub_date": "Dec. 11, 2026"}, {"title": "Apache flaw, new research show how fixes can force IT modernization", "link": "https://www.techtarget.com/news/apache-flaw-new-research-show-how-fixes-can-force-it-modernization/876991/", "pub_date": "Dec. 11, 2026"}, {"title": "Apollo GraphQL CEO says MCP is missing a key ingredient", "link": "https://www.techtarget.com/news/apollo-graphql-ceo-says-mcp-is-missing-a-key-ingredient/877033/", "pub_date": "Dec. 10, 2026"}, {"title": "HashiCorp takes HCP Terraform offline after confirmed intrusion", "link": "https://www.techtarget.com/news/hashicorp-takes-hcp-terraform-offline-after-confirmed-intrusion/877029/", "pub_date": "Dec. 10, 2026"}, {"title": "The pentest software market faces an AI-driven economic reckoning", "link": "https://www.techtarget.com/news/the-pentest-software-market-faces-an-ai-driven-economic-reckoning/877019/", "pub_date": "Dec. 10, 2026"}, {"title": "NemesIIS attacks hit 3,000+ servers within days of Microsoft patch", "link": "https://www.techtarget.com/news/nemesiis-attacks-hit-3000-servers-within-days-of-microsoft-patch/876989/", "pub_date": "Dec. 10, 2026"}, {"title": "Experts question FAA ground stop narrative as more details emerge", "link": "https://www.techtarget.com/news/experts-question-faa-ground-stop-narrative-as-more-details-emerge/876963/", "pub_date": "Dec. 10, 2026"}, {"title": "How CISOs can build resilience against communications outages", "link": "https://www.techtarget.com/news/how-cisos-can-build-resilience-against-communications-outages/876955/", "pub_date": "Dec. 10, 2026"}]
+window.carouselData.carouselStories = [{"title": "LG cyberattack shows how uncertainty can drive plant shutdowns", "link": "https://www.techtarget.com/news/lg-cyberattack-shows-how-uncertainty-can-drive-plant-shutdowns/877149/", "pub_date": "Dec. 11, 2026"}, {"title": "New Zealand Reserve Bank pulls website to address vulnerabilities", "link": "https://www.techtarget.com/news/new-zealand-reserve-bank-pulls-website-to-address-vulnerabilities/877140/", "pub_date": "Dec. 11, 2026"}, {"title": "6 IAM trends to watch in 2027", "link": "https://www.techtarget.com/news/6-iam-trends-to-watch-in-2027/877056/", "pub_date": "Dec. 11, 2026"}, {"title": "Apache flaw, new research show how fixes can force IT modernization", "link": "https://www.techtarget.com/news/apache-flaw-new-research-show-how-fixes-can-force-it-modernization/876991/", "pub_date": "Dec. 11, 2026"}, {"title": "Apollo GraphQL CEO says MCP is missing a key ingredient", "link": "https://www.techtarget.com/news/apollo-graphql-ceo-says-mcp-is-missing-a-key-ingredient/877033/", "pub_date": "Dec. 10, 2026"}, {"title": "HashiCorp takes HCP Terraform offline after confirmed intrusion", "link": "https://www.techtarget.com/news/hashicorp-takes-hcp-terraform-offline-after-confirmed-intrusion/877029/", "pub_date": "Dec. 10, 2026"}, {"title": "The pen test software market faces an AI-driven economic reckoning", "link": "https://www.techtarget.com/news/the-pentest-software-market-faces-an-ai-driven-economic-reckoning/877019/", "pub_date": "Dec. 10, 2026"}, {"title": "NemesIIS attacks hit 3,000+ servers within days of Microsoft patch", "link": "https://www.techtarget.com/news/nemesiis-attacks-hit-3000-servers-within-days-of-microsoft-patch/876989/", "pub_date": "Dec. 10, 2026"}]
 
 // For each carousel story in our object, add the HTML contents of the corresponding .proximized_carousel_image DIV as a property
 // This will be used in the carousel.mustache.html template to display the image
@@ -2977,7 +2994,7 @@ window.carouselData.storylineTitle = ""
 </script>
 
 
-<script type="module" src="/static/js/dist/storylinesCarousel.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/storylinesCarousel.bundle.js?590218111226" ></script>
 
 
     
@@ -2990,10 +3007,11 @@ window.carouselData.storylineTitle = ""
     
     
 
-                                
                                     
                                     
                                         
+
+
     
 <div class="hybrid-ad-wrapper hide-small show-large">
     <div class="hybrid-ad-inner-wrapper">
@@ -3064,9 +3082,9 @@ window.carouselData.storylineTitle = ""
             <form class="form js-form-email-validate" name="signup" action="/signup/Cybersecurity/" method="POST">
                 
 
-                <label for="id_1e0999_email" class="email-input js-email-input">
+                <label for="id_469ff7_email" class="email-input js-email-input">
                     <span class="screen-reader-text">Email:</span>
-                    <input type="email" name="email" placeholder="Work email address" class="email" maxlength="320" required id="id_1e0999_email">
+                    <input type="email" name="email" placeholder="Work email address" class="email" maxlength="320" required id="id_469ff7_email">
                 </label>
 
                 <span class="captcha-container">
@@ -3084,7 +3102,7 @@ window.carouselData.storylineTitle = ""
                 <input type="hidden" name="referral_url">
 
                 
-                    <input type="hidden" name="js_enabled" value="0" id="id_1e0999_js_enabled">
+                    <input type="hidden" name="js_enabled" value="0" id="id_469ff7_js_enabled">
                 
 
                 
@@ -3109,7 +3127,7 @@ window.carouselData.storylineTitle = ""
                 
                 
 
-<script type="module" src="/static/js/dist/sendEmailToLytics.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/sendEmailToLytics.bundle.js?590218111226" ></script>
 
                 
                 <label class="error email_error" style="display:none;">A valid email address is required.</label>
@@ -3121,6 +3139,7 @@ window.carouselData.storylineTitle = ""
         
         
     
+
 
 
 
@@ -3141,44 +3160,6 @@ window.carouselData.storylineTitle = ""
                     <!-- image -->
                     <div class="sidebar-box-list__image-container">
                         <a class="analytics t-most-popular-sidebar-item-1 hide-small show-large"
-                           href="/news/hashicorp-tells-users-to-pause-upgrades-after-signing-keys-stolen/876773/">
-                            
-                            
-
-    
-        <img
-        class="sidebar-box-list__image"
-        src="https://imgproxy.divecdn.com/rU3hTThUZrb53vPPjIpfIRWJE0uZROArsKXpgyRIn6M/g:ce/rs:fill:600:338:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9Db21wdXRlci1IYWNrZWQtU3lzdGVtLUVycm9yLVZpcnVzLUN5YmVyLWF0dGFjay1NYWx3YXJlLUNvbmNlcHQuLURhbmdlci1TeW1ib184MHQ3TnRCLmpwZWc=.webp"
-        width="600" height="338"
-        srcset="https://imgproxy.divecdn.com/X6OC9HZpY13YCPVeFVUo5UQLugbx-a7k2wEnC0USN6o/g:ce/rs:fill:300:169:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9Db21wdXRlci1IYWNrZWQtU3lzdGVtLUVycm9yLVZpcnVzLUN5YmVyLWF0dGFjay1NYWx3YXJlLUNvbmNlcHQuLURhbmdlci1TeW1ib184MHQ3TnRCLmpwZWc=.webp 300w, https://imgproxy.divecdn.com/rU3hTThUZrb53vPPjIpfIRWJE0uZROArsKXpgyRIn6M/g:ce/rs:fill:600:338:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9Db21wdXRlci1IYWNrZWQtU3lzdGVtLUVycm9yLVZpcnVzLUN5YmVyLWF0dGFjay1NYWx3YXJlLUNvbmNlcHQuLURhbmdlci1TeW1ib184MHQ3TnRCLmpwZWc=.webp 600w"
-        sizes="25vw"
-        alt="Computer Hacked, System Error, Virus, Cyber attack, Malware Concept. Danger Symbol. 3d rendering."
-        
-            loading="lazy"
-        
-        >
-    
-
-                        </a>
-                    </div>
-                    <div class="sidebar-box-title-container">
-                        
-
-
-
-
-
-
-                        <a class="analytics t-most-popular-sidebar-item-1 sidebar-box-list__item-title"
-                           href="/news/hashicorp-tells-users-to-pause-upgrades-after-signing-keys-stolen/876773/">HashiCorp tells users to pause upgrades after signing keys stolen
-                        </a> <!--Article Title-->
-                    </div>
-                </li>
-            
-                <li class="sidebar-box-list__item sidebar-box-list__item--ordered flex">
-                    <!-- image -->
-                    <div class="sidebar-box-list__image-container">
-                        <a class="analytics t-most-popular-sidebar-item-2 hide-small show-large"
                            href="/news/hashicorp-takes-hcp-terraform-offline-after-confirmed-intrusion/877029/">
                             
                             
@@ -3207,7 +3188,7 @@ window.carouselData.storylineTitle = ""
 
 
 
-                        <a class="analytics t-most-popular-sidebar-item-2 sidebar-box-list__item-title"
+                        <a class="analytics t-most-popular-sidebar-item-1 sidebar-box-list__item-title"
                            href="/news/hashicorp-takes-hcp-terraform-offline-after-confirmed-intrusion/877029/">HashiCorp takes HCP Terraform offline after confirmed intrusion
                         </a> <!--Article Title-->
                     </div>
@@ -3216,7 +3197,7 @@ window.carouselData.storylineTitle = ""
                 <li class="sidebar-box-list__item sidebar-box-list__item--ordered flex">
                     <!-- image -->
                     <div class="sidebar-box-list__image-container">
-                        <a class="analytics t-most-popular-sidebar-item-3 hide-small show-large"
+                        <a class="analytics t-most-popular-sidebar-item-2 hide-small show-large"
                            href="/news/experts-question-faa-ground-stop-narrative-as-more-details-emerge/876963/">
                             
                             
@@ -3245,8 +3226,46 @@ window.carouselData.storylineTitle = ""
 
 
 
-                        <a class="analytics t-most-popular-sidebar-item-3 sidebar-box-list__item-title"
+                        <a class="analytics t-most-popular-sidebar-item-2 sidebar-box-list__item-title"
                            href="/news/experts-question-faa-ground-stop-narrative-as-more-details-emerge/876963/">Experts question FAA ground stop narrative as more details emerge
+                        </a> <!--Article Title-->
+                    </div>
+                </li>
+            
+                <li class="sidebar-box-list__item sidebar-box-list__item--ordered flex">
+                    <!-- image -->
+                    <div class="sidebar-box-list__image-container">
+                        <a class="analytics t-most-popular-sidebar-item-3 hide-small show-large"
+                           href="/news/hashicorp-tells-users-to-pause-upgrades-after-signing-keys-stolen/876773/">
+                            
+                            
+
+    
+        <img
+        class="sidebar-box-list__image"
+        src="https://imgproxy.divecdn.com/rU3hTThUZrb53vPPjIpfIRWJE0uZROArsKXpgyRIn6M/g:ce/rs:fill:600:338:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9Db21wdXRlci1IYWNrZWQtU3lzdGVtLUVycm9yLVZpcnVzLUN5YmVyLWF0dGFjay1NYWx3YXJlLUNvbmNlcHQuLURhbmdlci1TeW1ib184MHQ3TnRCLmpwZWc=.webp"
+        width="600" height="338"
+        srcset="https://imgproxy.divecdn.com/X6OC9HZpY13YCPVeFVUo5UQLugbx-a7k2wEnC0USN6o/g:ce/rs:fill:300:169:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9Db21wdXRlci1IYWNrZWQtU3lzdGVtLUVycm9yLVZpcnVzLUN5YmVyLWF0dGFjay1NYWx3YXJlLUNvbmNlcHQuLURhbmdlci1TeW1ib184MHQ3TnRCLmpwZWc=.webp 300w, https://imgproxy.divecdn.com/rU3hTThUZrb53vPPjIpfIRWJE0uZROArsKXpgyRIn6M/g:ce/rs:fill:600:338:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9Db21wdXRlci1IYWNrZWQtU3lzdGVtLUVycm9yLVZpcnVzLUN5YmVyLWF0dGFjay1NYWx3YXJlLUNvbmNlcHQuLURhbmdlci1TeW1ib184MHQ3TnRCLmpwZWc=.webp 600w"
+        sizes="25vw"
+        alt="Computer Hacked, System Error, Virus, Cyber attack, Malware Concept. Danger Symbol. 3d rendering."
+        
+            loading="lazy"
+        
+        >
+    
+
+                        </a>
+                    </div>
+                    <div class="sidebar-box-title-container">
+                        
+
+
+
+
+
+
+                        <a class="analytics t-most-popular-sidebar-item-3 sidebar-box-list__item-title"
+                           href="/news/hashicorp-tells-users-to-pause-upgrades-after-signing-keys-stolen/876773/">HashiCorp tells users to pause upgrades after signing keys stolen
                         </a> <!--Article Title-->
                     </div>
                 </li>
@@ -3320,16 +3339,16 @@ window.carouselData.storylineTitle = ""
                         <p class="label label--soft webinars-box__eyebrow">
                             
                                 
-                                <time datetime="2026-12-11T11:00:00-05:00">
-                                    December 11, 2026, 11:00 AM ET
+                                <time datetime="2026-12-14T19:00:00-05:00">
+                                    December 14, 2026, 7:00 PM ET
                                 </time>
                             
                         </p>
                         <a class="analytics t-webinar-sidebar-item-1 sidebar-box-list__item-title"
                            target="_blank"
                            rel="noopener"
-                           href="https://www.brighttalk.com/webcast/17743/681212">
-                            The Future of Threat Hunting: Human Expertise Meets Agentic AI
+                           href="https://www.brighttalk.com/webcast/17743/681758">
+                            The Future of Cyber Threat Intelligence: From Insights to Agentic Defense **replay**
                         </a>
                     </div>
                 </li>
@@ -3350,15 +3369,15 @@ window.carouselData.storylineTitle = ""
                                 On-demand
                                 
                                     
-                                    <span class="webinars-box__duration">28 min</span>
+                                    <span class="webinars-box__duration">60 min</span>
                                 
                             
                         </p>
                         <a class="analytics t-webinar-sidebar-item-2 sidebar-box-list__item-title"
                            target="_blank"
                            rel="noopener"
-                           href="https://www.brighttalk.com/webcast/20907/681718">
-                            From Security To Resilience: Operating in an Era of Assumed Compromise
+                           href="https://www.brighttalk.com/webcast/17743/681757">
+                            The Future of Cyber Threat Intelligence: From Insights to Agentic Defense **replay**
                         </a>
                     </div>
                 </li>
@@ -3379,15 +3398,15 @@ window.carouselData.storylineTitle = ""
                                 On-demand
                                 
                                     
-                                    <span class="webinars-box__duration">44 min</span>
+                                    <span class="webinars-box__duration">38 min</span>
                                 
                             
                         </p>
                         <a class="analytics t-webinar-sidebar-item-3 sidebar-box-list__item-title"
                            target="_blank"
                            rel="noopener"
-                           href="https://www.brighttalk.com/webcast/20907/681717">
-                            How to Contain Third-Party Cyber Fallout
+                           href="https://www.brighttalk.com/webcast/17608/681790">
+                            Post-Quantum Readiness: Move Calmly, With Urgency
                         </a>
                     </div>
                 </li>
@@ -3415,7 +3434,7 @@ window.carouselData.storylineTitle = ""
                         <a class="analytics t-webinar-sidebar-item-4 sidebar-box-list__item-title"
                            target="_blank"
                            rel="noopener"
-                           href="https://www.brighttalk.com/webcast/17743/681211">
+                           href="https://www.brighttalk.com/webcast/17743/681212">
                             The Future of Threat Hunting: Human Expertise Meets Agentic AI
                         </a>
                     </div>
@@ -3453,7 +3472,7 @@ window.carouselData.storylineTitle = ""
                                 <span class="label label--soft">CNN</span>
                                 <a class="analytics t-wwr-sidebar-item sidebar-box-list__item-title" href="https://www.cnn.com/2026/12/09/us/ai-attacks-us-unemployment-intl-hnk" target="_blank">
                                     Online unemployment systems offline in many states after apparent AI-involved attacks
-                                    <img src="/static/img/offsite.svg?574415101226" class="off-site-link" alt="offsite link" height="12" width="12" loading="lazy">
+                                    <img src="/static/img/offsite.svg?240118111226" class="off-site-link" alt="offsite link" height="12" width="12" loading="lazy">
                                 </a>
                             </li>
                         
@@ -3463,7 +3482,7 @@ window.carouselData.storylineTitle = ""
                                 <span class="label label--soft">Federal News Network</span>
                                 <a class="analytics t-wwr-sidebar-item sidebar-box-list__item-title" href="https://federalnewsnetwork.com/defense-news/2026/12/cyber-assessment-firm-sues-dod-over-cmmc-pause/" target="_blank">
                                     Cyber assessment firm sues DoD over CMMC pause
-                                    <img src="/static/img/offsite.svg?574415101226" class="off-site-link" alt="offsite link" height="12" width="12" loading="lazy">
+                                    <img src="/static/img/offsite.svg?240118111226" class="off-site-link" alt="offsite link" height="12" width="12" loading="lazy">
                                 </a>
                             </li>
                         
@@ -3473,7 +3492,7 @@ window.carouselData.storylineTitle = ""
                                 <span class="label label--soft">The Guardian</span>
                                 <a class="analytics t-wwr-sidebar-item sidebar-box-list__item-title" href="https://www.theguardian.com/business/live/2026/dec/10/woolworths-outage-live-updates-albanese-says-no-indication-foreign-actor-behind-hacks-as-burke-says-australians-in-new-era-of-cyber-attacks" target="_blank">
                                     Law firm flags class action over Woolworths breach as hacking crisis expands – as it happened
-                                    <img src="/static/img/offsite.svg?574415101226" class="off-site-link" alt="offsite link" height="12" width="12" loading="lazy">
+                                    <img src="/static/img/offsite.svg?240118111226" class="off-site-link" alt="offsite link" height="12" width="12" loading="lazy">
                                 </a>
                             </li>
                         
@@ -3698,9 +3717,9 @@ window.carouselData.storylineTitle = ""
             <form class="form js-form-email-validate" name="signup" action="/signup/Cybersecurity/" method="POST">
                 
 
-                <label for="id_8aaae1_email" class="email-input js-email-input">
+                <label for="id_bed3de_email" class="email-input js-email-input">
                     <span class="screen-reader-text">Email:</span>
-                    <input type="email" name="email" placeholder="Work email address" class="email" maxlength="320" required id="id_8aaae1_email">
+                    <input type="email" name="email" placeholder="Work email address" class="email" maxlength="320" required id="id_bed3de_email">
                 </label>
 
                 <span class="captcha-container">
@@ -3718,7 +3737,7 @@ window.carouselData.storylineTitle = ""
                 <input type="hidden" name="referral_url">
 
                 
-                    <input type="hidden" name="js_enabled" value="0" id="id_8aaae1_js_enabled">
+                    <input type="hidden" name="js_enabled" value="0" id="id_bed3de_js_enabled">
                 
 
                 
@@ -3743,7 +3762,7 @@ window.carouselData.storylineTitle = ""
                 
                 
 
-<script type="module" src="/static/js/dist/sendEmailToLytics.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/sendEmailToLytics.bundle.js?590218111226" ></script>
 
                 
                 <label class="error email_error" style="display:none;">A valid email address is required.</label>
@@ -3818,11 +3837,11 @@ window.carouselData.storylineTitle = ""
 
             </a>
             <figcaption>
-                <img class="feed__attribution-icon" src="/static/images/info-icon.png?574415101226" width="16" height="16" alt="Image attribution tooltip" tabindex="0">
+                <img class="feed__attribution-icon" src="/static/images/info-icon.png?240118111226" width="16" height="16" alt="Image attribution tooltip" tabindex="0">
                 
                     <div class="feed__attribution">Brand Experience Team/TechTarget</div>
                 
-                <img class="feed__attribution-icon" src="/static/images/info-icon.png?574415101226" width="16" height="16" alt="Image attribution tooltip" tabindex="-1">
+                <img class="feed__attribution-icon" src="/static/images/info-icon.png?240118111226" width="16" height="16" alt="Image attribution tooltip" tabindex="-1">
             </figcaption>
         </figure>
     </div>
@@ -3890,7 +3909,101 @@ window.carouselData.storylineTitle = ""
 <li class="row feed__item">
     <div class="medium-4 columns">
         <div class="feed__image-container">
-            <a class="feed__image analytics t-edfooter-topics-1" href="/news/6-iam-trends-to-watch-in-2027/877056/" >
+            <a class="feed__image analytics t-edfooter-topics-1" href="/news/lg-cyberattack-shows-how-uncertainty-can-drive-plant-shutdowns/877149/" >
+            
+
+    
+        <img
+        class=""
+        src="https://imgproxy.divecdn.com/7uEiQw9SJIS0Q6mi3vbyOX-cJV-3ede2BVOmc_yORIM/g:ce/rs:fill:600:338:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMDEzNTE5MzIxLmpwZw==.webp"
+        width="600" height="338"
+        srcset="https://imgproxy.divecdn.com/YSaD_19qdo-Pko4x-X8bEMI_SjwvEEL11BWnCgOaag0/g:ce/rs:fill:300:169:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMDEzNTE5MzIxLmpwZw==.webp 300w, https://imgproxy.divecdn.com/7uEiQw9SJIS0Q6mi3vbyOX-cJV-3ede2BVOmc_yORIM/g:ce/rs:fill:600:338:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMDEzNTE5MzIxLmpwZw==.webp 600w"
+        sizes="25vw"
+        alt="Photo shows LG Energy Solution facility in Frankfurt, Germany."
+        
+            loading="lazy"
+        
+        >
+    
+
+            </a>
+        </div>
+    </div>
+    <div class="medium-8 columns latest-copy">
+        <div class="display-heading-01">
+            <a class="analytics t-edfooter-topics-1" href="/news/lg-cyberattack-shows-how-uncertainty-can-drive-plant-shutdowns/877149/" >
+                LG cyberattack shows how uncertainty can drive plant shutdowns
+            </a>
+        </div>
+        
+<div class="secondary-label">
+    
+        
+            
+            By Craig Galbraith
+        
+    
+</div>
+
+    </div>
+</li>
+
+                                
+                            
+                                
+                                    
+
+<li class="row feed__item">
+    <div class="medium-4 columns">
+        <div class="feed__image-container">
+            <a class="feed__image analytics t-edfooter-topics-2" href="/news/new-zealand-reserve-bank-pulls-website-to-address-vulnerabilities/877140/" >
+            
+
+    
+        <img
+        class=""
+        src="https://imgproxy.divecdn.com/BOnqAIkKqfjOzhZXf173rFochwWiCAXom6vCIrQ9Bd8/g:ce/rs:fill:600:338:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9SQk5aLmpwZw==.webp"
+        width="600" height="338"
+        srcset="https://imgproxy.divecdn.com/GkYkvQME4Qa1kNqD1G6bau2icwdc1pmhGqWZwguzx0k/g:ce/rs:fill:300:169:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9SQk5aLmpwZw==.webp 300w, https://imgproxy.divecdn.com/BOnqAIkKqfjOzhZXf173rFochwWiCAXom6vCIrQ9Bd8/g:ce/rs:fill:600:338:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9SQk5aLmpwZw==.webp 600w"
+        sizes="25vw"
+        alt="A general view of Reserve Bank of New Zealand (RBNZ) signage"
+        
+            loading="lazy"
+        
+        >
+    
+
+            </a>
+        </div>
+    </div>
+    <div class="medium-8 columns latest-copy">
+        <div class="display-heading-01">
+            <a class="analytics t-edfooter-topics-2" href="/news/new-zealand-reserve-bank-pulls-website-to-address-vulnerabilities/877140/" >
+                New Zealand Reserve Bank pulls website to address vulnerabilities
+            </a>
+        </div>
+        
+<div class="secondary-label">
+    
+        
+            
+            By James Walker
+        
+    
+</div>
+
+    </div>
+</li>
+
+                                
+                            
+                                
+                                    
+
+<li class="row feed__item">
+    <div class="medium-4 columns">
+        <div class="feed__image-container">
+            <a class="feed__image analytics t-edfooter-topics-3" href="/news/6-iam-trends-to-watch-in-2027/877056/" >
             
 
     
@@ -3912,7 +4025,7 @@ window.carouselData.storylineTitle = ""
     </div>
     <div class="medium-8 columns latest-copy">
         <div class="display-heading-01">
-            <a class="analytics t-edfooter-topics-1" href="/news/6-iam-trends-to-watch-in-2027/877056/" >
+            <a class="analytics t-edfooter-topics-3" href="/news/6-iam-trends-to-watch-in-2027/877056/" >
                 6 IAM trends to watch in 2027
             </a>
         </div>
@@ -3922,100 +4035,6 @@ window.carouselData.storylineTitle = ""
         
             
             By Mary K. Pratt
-        
-    
-</div>
-
-    </div>
-</li>
-
-                                
-                            
-                                
-                                    
-
-<li class="row feed__item">
-    <div class="medium-4 columns">
-        <div class="feed__image-container">
-            <a class="feed__image analytics t-edfooter-topics-2" href="/news/apache-flaw-new-research-show-how-fixes-can-force-it-modernization/876991/" >
-            
-
-    
-        <img
-        class=""
-        src="https://imgproxy.divecdn.com/uqqrhZDdffQECAqbsBlppVoE5guRuDfVbw6ZZEJNsyU/g:ce/rs:fill:600:338:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9zb2Z0d2FyZS1kZXZlbG9wbWVudC1jb25jZXB0X1BRRWlvcXIuanBn.webp"
-        width="600" height="338"
-        srcset="https://imgproxy.divecdn.com/c-e6BvdzFYHL0M7aj8K4H9-5V8-yoJyjVPLtf0yY5IM/g:ce/rs:fill:300:169:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9zb2Z0d2FyZS1kZXZlbG9wbWVudC1jb25jZXB0X1BRRWlvcXIuanBn.webp 300w, https://imgproxy.divecdn.com/uqqrhZDdffQECAqbsBlppVoE5guRuDfVbw6ZZEJNsyU/g:ce/rs:fill:600:338:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9zb2Z0d2FyZS1kZXZlbG9wbWVudC1jb25jZXB0X1BRRWlvcXIuanBn.webp 600w"
-        sizes="25vw"
-        alt="Abstract design shows network with random programming code, web and software development concept."
-        
-            loading="lazy"
-        
-        >
-    
-
-            </a>
-        </div>
-    </div>
-    <div class="medium-8 columns latest-copy">
-        <div class="display-heading-01">
-            <a class="analytics t-edfooter-topics-2" href="/news/apache-flaw-new-research-show-how-fixes-can-force-it-modernization/876991/" >
-                Apache flaw, new research show how fixes can force IT modernization
-            </a>
-        </div>
-        
-<div class="secondary-label">
-    
-        
-            
-            By James Alan Miller
-        
-    
-</div>
-
-    </div>
-</li>
-
-                                
-                            
-                                
-                                    
-
-<li class="row feed__item">
-    <div class="medium-4 columns">
-        <div class="feed__image-container">
-            <a class="feed__image analytics t-edfooter-topics-3" href="/news/apollo-graphql-ceo-says-mcp-is-missing-a-key-ingredient/877033/" >
-            
-
-    
-        <img
-        class=""
-        src="https://imgproxy.divecdn.com/QGpRovKKx3U4uJGAkPQr9BjlbzT3l_IFc2V_cMK3N7U/g:ce/rs:fill:600:338:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMjMzOTU5MTc3LmpwZw==.webp"
-        width="600" height="338"
-        srcset="https://imgproxy.divecdn.com/MNifFJbzcF6IoDeobJnqRmwv1-a4rp3an0fpFKuCEos/g:ce/rs:fill:300:169:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMjMzOTU5MTc3LmpwZw==.webp 300w, https://imgproxy.divecdn.com/QGpRovKKx3U4uJGAkPQr9BjlbzT3l_IFc2V_cMK3N7U/g:ce/rs:fill:600:338:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMjMzOTU5MTc3LmpwZw==.webp 600w"
-        sizes="25vw"
-        alt="A robotic hand hovers over a screen showing the words &quot;Agentic AI&quot; inside a series of circular rings"
-        
-            loading="lazy"
-        
-        >
-    
-
-            </a>
-        </div>
-    </div>
-    <div class="medium-8 columns latest-copy">
-        <div class="display-heading-01">
-            <a class="analytics t-edfooter-topics-3" href="/news/apollo-graphql-ceo-says-mcp-is-missing-a-key-ingredient/877033/" >
-                Apollo GraphQL CEO says MCP is missing a key ingredient
-            </a>
-        </div>
-        
-<div class="secondary-label">
-    
-        
-            
-            By Beth Pariseau
         
     
 </div>
@@ -4211,7 +4230,7 @@ window.carouselData.storylineTitle = ""
 <div class="baseline-footer-wrapper">
     <div class="baseline-footer-logo">
         <a href="https://www.informatechtarget.com">
-            <img src="/static/img/ITechTarget-Logo.png?574415101226" alt="Informa TechTarget" loading="lazy" />
+            <img src="/static/img/ITechTarget-Logo.png?240118111226" alt="Informa TechTarget" loading="lazy" />
         </a>
     </div>
     <div class="baseline-footer-content">
@@ -4272,7 +4291,7 @@ window.carouselData.storylineTitle = ""
                     aria-label="Clear search"
                     hidden
                 >
-                    <img src="/static/img/components/forms/x-circle.svg?574415101226" width="16" height="16" alt="">
+                    <img src="/static/img/components/forms/x-circle.svg?240118111226" width="16" height="16" alt="">
                 </button>
                 <span class="mm-search__spinner" aria-hidden="true"></span>
             </form>
@@ -4282,7 +4301,7 @@ window.carouselData.storylineTitle = ""
         
         
             <button type="button" class="mm-top-bar__close js-mm-close" aria-label="Close menu">
-                <img src="/static/img/menu_icons/close.svg?574415101226" width="16" height="16" alt="">
+                <img src="/static/img/menu_icons/close.svg?240118111226" width="16" height="16" alt="">
             </button>
         
     </div>
@@ -4303,7 +4322,7 @@ window.carouselData.storylineTitle = ""
             <button>
                 <span>Topics</span>
                 <span class="accordion-toggle-arrow">
-                    <img src="/static/img/menu_icons/chevron_down.svg?574415101226" width="16" height="9" alt="down arrow" loading="lazy">
+                    <img src="/static/img/menu_icons/chevron_down.svg?240118111226" width="16" height="9" alt="down arrow" loading="lazy">
                 </span>
             </button>
             <ul class="list-no-bullets">
@@ -4383,9 +4402,9 @@ window.carouselData.storylineTitle = ""
             <form class="form js-form-email-validate" name="signup" action="/signup/Cybersecurity/" method="POST">
                 
 
-                <label for="id_6abfff_email" class="email-input js-email-input">
+                <label for="id_4742fd_email" class="email-input js-email-input">
                     <span class="screen-reader-text">Email:</span>
-                    <input type="email" name="email" placeholder="Work email address" class="email" maxlength="320" required id="id_6abfff_email">
+                    <input type="email" name="email" placeholder="Work email address" class="email" maxlength="320" required id="id_4742fd_email">
                 </label>
 
                 <span class="captcha-container">
@@ -4403,7 +4422,7 @@ window.carouselData.storylineTitle = ""
                 <input type="hidden" name="referral_url">
 
                 
-                    <input type="hidden" name="js_enabled" value="0" id="id_6abfff_js_enabled">
+                    <input type="hidden" name="js_enabled" value="0" id="id_4742fd_js_enabled">
                 
 
                 
@@ -4428,7 +4447,7 @@ window.carouselData.storylineTitle = ""
                 
                 
 
-<script type="module" src="/static/js/dist/sendEmailToLytics.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/sendEmailToLytics.bundle.js?590218111226" ></script>
 
                 
                 <label class="error email_error" style="display:none;">A valid email address is required.</label>
@@ -4703,7 +4722,7 @@ window.carouselData.storylineTitle = ""
 
         
         
-    <script src="/static/js/news.js?574415101226" async></script>
+    <script src="/static/js/news.js?240118111226" async></script>
     <script>
         //Add styling for pdf only if admin button is clicked
         $(".download-promoted-story-button").click(function(){
@@ -4723,22 +4742,22 @@ window.carouselData.storylineTitle = ""
     
     
 
-<script type="module" src="/static/js/dist/article.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/article.bundle.js?590218111226" ></script>
 
 
         <!-- Track signups for Facebook Conversions API -->
         
 
-<script type="module" src="/static/js/dist/signupValidation.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/signupValidation.bundle.js?590218111226" ></script>
 
         
 
-<script type="module" src="/static/js/dist/gtmEvents.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/gtmEvents.bundle.js?590218111226" ></script>
 
         <!-- Convert straight quotes to curly -->
         
 
-<script type="module" src="/static/js/dist/smartQuotes.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/smartQuotes.bundle.js?590218111226" ></script>
 
         <!-- HTMX press release analytics -->
         
@@ -4771,10 +4790,10 @@ window.carouselData.storylineTitle = ""
                 stylesheet.setAttribute("type", "text/css");
                 stylesheet.setAttribute("media", "print");
                 if (window.location.pathname.includes('trendline')) {
-                    stylesheet.setAttribute("href", "/static/css/print_trendline.css?054715101226");
+                    stylesheet.setAttribute("href", "/static/css/print_trendline.css?460218111226");
                 }
                 else {
-                    stylesheet.setAttribute("href", "/static/css/print.css?054715101226");
+                    stylesheet.setAttribute("href", "/static/css/print.css?460218111226");
                 }
                 document.getElementsByTagName("head")[0].appendChild(stylesheet);
             });
@@ -4814,7 +4833,7 @@ window.carouselData.storylineTitle = ""
 
 
 
-<script type="module" src="/static/js/dist/mobileFooterAd.bundle.js?344715101226" ></script>
+<script type="module" src="/static/js/dist/mobileFooterAd.bundle.js?590218111226" ></script>
 
 <div class="mobile-footer-ad" id="mobile-footer-ad" role="complementary" aria-label="Advertisement">
     <div class="mobile-footer-ad__slot" id="dfp-mobilefooter-mobile"></div>
@@ -4852,6 +4871,6 @@ window.carouselData.storylineTitle = ""
 
           
         
-    <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a685e81739b65756',t:'MTc5NzAwNjk2OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a685e81739b65756',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"9a304ef27e94431ca1278b62c9487931","spa":2}' crossorigin="anonymous"></script>
-</body>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"9a304ef27e94431ca1278b62c9487931","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a68e114f0988ca19',t:'MTc5NzA5MjU0Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a68e114f0988ca19',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
